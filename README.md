@@ -34,7 +34,7 @@ Surface defect inspection is a vital quality assurance step in hot-rolled and co
 This project extends defect detection into **interpretable, quantitative defect severity estimation** by combining:
 1. **Autonomous Object Detection**: Fast, high-accuracy localization across 6 industrial defect classes.
 2. **Derived Weak Segmentation**: Bounding-box localized adaptive thresholding for contour extraction.
-3. **Multi-Domain Feature Engineering**: 38 geometric, intensity, and GLCM/LBP texture descriptors.
+3. **Multi-Domain Feature Engineering**: 38-D vector = 30 geometric, intensity and GLCM/LBP texture descriptors + 8 bounding-box position values.
 4. **Continuous & Ordinal Severity Scoring**: Exploratory Geometric Severity Index (EGSI) and Random Forest/XGBoost models.
 5. **Deep Representation Learning**: Pretrained EfficientNet-V2 dual-head neural network.
 6. **Epistemic Uncertainty Quantification**: Monte Carlo Dropout ($N=25$) providing 95% Credible Intervals and automated quality control triage flags.
@@ -93,10 +93,13 @@ To maintain metallurgical and scientific validity:
 - Applies Gaussian smoothing, adaptive Otsu thresholding, and morphological opening/closing to isolate defect pixel masks.
 
 ### Stage 3A: Quantitative Handcrafted Feature Extraction
-Extracts 38 mathematical descriptors per defect instance:
-- **16 Geometric Metrics**: Defect area ($\text{px}^2$), area ratio ($\%$), perimeter, bounding box dimensions, aspect ratio, circularity, solidity, eccentricity, equivalent diameter, convexity, extent, principal moments.
-- **8 Intensity Moments**: Mean, variance, standard deviation, skewness, kurtosis, local defect contrast, min/max intensity.
-- **6 Texture Descriptors**: Gray-Level Co-occurrence Matrix (GLCM) contrast, dissimilarity, homogeneity, energy, correlation, and Local Binary Pattern (LBP) histogram entropy.
+Builds a 38-dimensional feature vector per defect instance (`FEATURE_COLS_38` in `src/severity/multimodal_fusion.py`):
+- **8 Bounding-box position values**: absolute `bbox_xmin/ymin/xmax/ymax` and their image-normalised copies. These encode *where* the defect is, not what it looks like (the normalised set is a rescaled duplicate of the absolute set for 200x200 images).
+- **16 Geometric descriptors**: defect area, bbox area, area ratio, bbox fill ratio, perimeter, length, width, aspect ratio, circularity, compactness, eccentricity, orientation, solidity, extent, equivalent diameter, connected-component count.
+- **8 Intensity descriptors**: mean, std, skewness, kurtosis, min, max, range, local contrast.
+- **6 Texture descriptors**: GLCM contrast, correlation, energy, homogeneity, and LBP mean / std.
+
+`DefectFeatureExtractor` itself returns the 30 morphology/intensity/texture descriptors; the 8 position values come from the detection box.
 
 ### Stage 3B: Deep Neural Severity & Uncertainty Estimation
 - A cropped ROI tensor is passed to a dual-head **EfficientNet-V2** network.
