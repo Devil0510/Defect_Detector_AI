@@ -57,7 +57,7 @@ CRITICAL OPERATIONAL RULES AND SAFETY CONSTRAINTS:
 
 def build_single_defect_prompt(inp: DefectInspectionInput) -> str:
     """Builds a structured prompt for a single defect inspection."""
-    kb = get_defect_knowledge(inp.defect.class_name)
+    kb = get_defect_knowledge(inp.defect.class_name) or {}
     causes = kb.get("possible_causes", ["Unknown causes"])[:3]
     preventions = kb.get("preventive_measures", ["Follow standard mill QA"])[:3]
     follow_ups = kb.get("follow_up_inspections", ["Visual inspection"])[:2]
@@ -114,7 +114,7 @@ def generate_rule_based_response(inp: DefectInspectionInput) -> InspectionRespon
     when the external LLM is offline or unavailable.
     """
     cls_name = inp.defect.class_name
-    kb = get_defect_knowledge(cls_name)
+    kb = get_defect_knowledge(cls_name) or {}  # classes outside the curated KB (e.g. GC10) get generic text
     display_name = kb.get("display_name", cls_name.replace("_", " ").title())
     morphology = kb.get("morphology", "Surface imperfection with planar morphological alteration.")
     causes = kb.get("possible_causes", ["Manufacturing rolling/handling anomalies"])

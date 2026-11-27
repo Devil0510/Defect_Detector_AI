@@ -1,0 +1,1706 @@
+{
+ "args": {
+  "summaries": "outputs/gc10_external_test_finetuned/*/specimen_summary.json",
+  "n": 40,
+  "providers": [
+   "rule_based",
+   "ollama"
+  ],
+  "model": "llama3.2:1b",
+  "seed": 42,
+  "out": "reports/llm_evaluation"
+ },
+ "summary": {
+  "rule_based": {
+   "reports": 40,
+   "llm_output_accepted": 0,
+   "fell_back_to_rule_based": 40,
+   "reports_with_unsupported_numbers": 0,
+   "total_numbers": 559,
+   "total_unsupported_numbers": 0,
+   "reports_naming_wrong_class": 0,
+   "reports_contradicting_triage": 0,
+   "accepted_only": {
+    "reports": 0,
+    "reports_with_unsupported_numbers": 0,
+    "reports_naming_wrong_class": 0,
+    "reports_contradicting_triage": 0
+   }
+  },
+  "ollama": {
+   "reports": 40,
+   "llm_output_accepted": 27,
+   "fell_back_to_rule_based": 13,
+   "reports_with_unsupported_numbers": 14,
+   "total_numbers": 537,
+   "total_unsupported_numbers": 39,
+   "reports_naming_wrong_class": 2,
+   "reports_contradicting_triage": 0,
+   "accepted_only": {
+    "reports": 27,
+    "reports_with_unsupported_numbers": 14,
+    "reports_naming_wrong_class": 2,
+    "reports_contradicting_triage": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_welding_line_039",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_welding_line_039_defect_001 detected a Welding Line anomaly with high confidence (56.9%). The continuous severity score is 60.0 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 56.9%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 60.0 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.91%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.03. The split-conformal 95% prediction interval is [55.6, 64.4] (width: 8.9 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (60.0) and uncertainty (\u03c3 = 1.03) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_silk_spot_167",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_silk_spot_167_defect_001 detected a Silk Spot anomaly with high confidence (66.3%). The continuous severity score is 58.0 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Silk Spot (detection confidence: 66.3%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 58.0 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (1.84%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.99. The split-conformal 95% prediction interval is [53.7, 62.3] (width: 8.5 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (58.0) and uncertainty (\u03c3 = 0.99) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_rolled_pit_235",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_235_defect_002 detected a Crease anomaly. The continuous severity score is 56.1 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Crease (detection confidence: 22.8%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 56.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (5.94%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.31. The split-conformal 95% prediction interval is [50.5, 61.7] (width: 11.2 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_inclusion_193",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_inclusion_193_defect_001 detected a Inclusions / Non-Metallic Entrapment anomaly. The continuous severity score is 16.6 (Low grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Inclusions / Non-Metallic Entrapment (detection confidence: 24.0%). Typical morphology: Discrete, high-contrast dark or reflective particulate matter (aluminates, silicates, oxides, or sulfides) embedded in the metallic matrix.. Potential manufacturing hypotheses: Refractory erosion or spalling from ladle, tundish, or submerged entry nozzle (SEN)., Secondary re-oxidation of molten steel during pouring from ladle to tundish or tundish to mold.. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 16.6 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Low'. This score represents a 2D morphological proxy based on defect area ratio (0.07%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 2.42. The split-conformal 95% prediction interval is [6.2, 26.9] (width: 20.7 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with ASTM E45: Standard Test Methods for Determining Inclusion Content of Steel. Suggested follow-up procedures: ASTM E45 Method A (JK micro-inclusion chart rating for Type A sulfides, Type B aluminates, Type C silicates, Type D globular oxides)., Automated SEM-EDS inclusion characterization for elemental footprint and size distribution., Ultrasonic immersion testing (high frequency) to check for subsurface inclusion clusters.."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_punching_hole_026",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_026_defect_001 detected a Punching Hole anomaly with high confidence (72.6%). The continuous severity score is 49.2 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Punching Hole (detection confidence: 72.6%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 49.2 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.1%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.80. The split-conformal 95% prediction interval is [41.5, 57.0] (width: 15.5 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (49.2) and uncertainty (\u03c3 = 1.80) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_waist_folding_291",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_waist_folding_291_defect_001 detected a Waist Folding anomaly. The continuous severity score is 60.2 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Waist Folding (detection confidence: 88.1%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 60.2 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (14.23%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 3.85. The split-conformal 95% prediction interval is [43.7, 76.8] (width: 33.1 points). The elevated interval width indicates increased predictive uncertainty.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_crease_249",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crease_249_defect_002 detected a Welding Line anomaly. The continuous severity score is 62.4 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 24.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 62.4 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (1.83%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.55. The split-conformal 95% prediction interval is [55.7, 69.0] (width: 13.3 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_oil_spot_126",
+   "defect_id": 4,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_126_defect_004 detected a Oil Spot anomaly. The continuous severity score is 46.1 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 40.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 46.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.27%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.28. The split-conformal 95% prediction interval is [40.5, 51.6] (width: 11.0 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_inclusion_193",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_inclusion_193_defect_002 detected a Inclusions / Non-Metallic Entrapment anomaly. The continuous severity score is 39.7 (Moderate grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Inclusions / Non-Metallic Entrapment (detection confidence: 20.4%). Typical morphology: Discrete, high-contrast dark or reflective particulate matter (aluminates, silicates, oxides, or sulfides) embedded in the metallic matrix.. Potential manufacturing hypotheses: Refractory erosion or spalling from ladle, tundish, or submerged entry nozzle (SEN)., Secondary re-oxidation of molten steel during pouring from ladle to tundish or tundish to mold.. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 39.7 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Moderate'. This score represents a 2D morphological proxy based on defect area ratio (0.22%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 2.28. The split-conformal 95% prediction interval is [29.9, 49.4] (width: 19.5 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with ASTM E45: Standard Test Methods for Determining Inclusion Content of Steel. Suggested follow-up procedures: ASTM E45 Method A (JK micro-inclusion chart rating for Type A sulfides, Type B aluminates, Type C silicates, Type D globular oxides)., Automated SEM-EDS inclusion characterization for elemental footprint and size distribution., Ultrasonic immersion testing (high frequency) to check for subsurface inclusion clusters.."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_rolled_pit_231",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_231_defect_001 detected a Inclusions / Non-Metallic Entrapment anomaly. The continuous severity score is 46.1 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Inclusions / Non-Metallic Entrapment (detection confidence: 28.9%). Typical morphology: Discrete, high-contrast dark or reflective particulate matter (aluminates, silicates, oxides, or sulfides) embedded in the metallic matrix.. Potential manufacturing hypotheses: Refractory erosion or spalling from ladle, tundish, or submerged entry nozzle (SEN)., Secondary re-oxidation of molten steel during pouring from ladle to tundish or tundish to mold.. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 46.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.58%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.98. The split-conformal 95% prediction interval is [41.9, 50.3] (width: 8.4 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with ASTM E45: Standard Test Methods for Determining Inclusion Content of Steel. Suggested follow-up procedures: ASTM E45 Method A (JK micro-inclusion chart rating for Type A sulfides, Type B aluminates, Type C silicates, Type D globular oxides)., Automated SEM-EDS inclusion characterization for elemental footprint and size distribution., Ultrasonic immersion testing (high frequency) to check for subsurface inclusion clusters.."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_rolled_pit_229",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_229_defect_002 detected a Water Spot anomaly. The continuous severity score is 56.8 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Water Spot (detection confidence: 28.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 56.8 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.56%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.01. The split-conformal 95% prediction interval is [52.5, 61.1] (width: 8.6 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_crease_247",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crease_247_defect_002 detected a Crease anomaly. The continuous severity score is 58.1 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Crease (detection confidence: 30.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 58.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (2.37%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.23. The split-conformal 95% prediction interval is [52.9, 63.4] (width: 10.6 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_welding_line_056",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_welding_line_056_defect_001 detected a Crescent Gap anomaly. The continuous severity score is 70.9 (Critical grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Crescent Gap (detection confidence: 84.5%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 70.9 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Critical'. This score represents a 2D morphological proxy based on defect area ratio (8.18%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.70. The split-conformal 95% prediction interval is [63.6, 78.2] (width: 14.6 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_water_spot_097",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_water_spot_097_defect_001 detected a Water Spot anomaly with high confidence (51.7%). The continuous severity score is 54.3 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Water Spot (detection confidence: 51.7%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 54.3 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.56%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.80. The split-conformal 95% prediction interval is [50.9, 57.8] (width: 6.9 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (54.3) and uncertainty (\u03c3 = 0.80) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_rolled_pit_226",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_226_defect_001 detected a Rolled Pit anomaly. The continuous severity score is 47.2 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Rolled Pit (detection confidence: 27.3%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 47.2 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.41%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.92. The split-conformal 95% prediction interval is [43.2, 51.1] (width: 7.9 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_punching_hole_021",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_021_defect_002 detected a Welding Line anomaly with high confidence (56.4%). The continuous severity score is 59.7 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 56.4%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 59.7 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (3.06%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.97. The split-conformal 95% prediction interval is [55.6, 63.9] (width: 8.3 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (59.7) and uncertainty (\u03c3 = 0.97) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_oil_spot_131",
+   "defect_id": 3,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_131_defect_003 detected a Oil Spot anomaly. The continuous severity score is 41.8 (Moderate grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 31.8%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 41.8 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Moderate'. This score represents a 2D morphological proxy based on defect area ratio (0.18%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.88. The split-conformal 95% prediction interval is [33.7, 49.8] (width: 16.2 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_water_spot_119",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_water_spot_119_defect_001 detected a Water Spot anomaly with high confidence (80.8%). The continuous severity score is 56.7 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Water Spot (detection confidence: 80.8%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 56.7 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (1.78%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.24. The split-conformal 95% prediction interval is [51.4, 62.0] (width: 10.7 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (HIGH_CONFIDENCE). Defect severity (56.7) and uncertainty (\u03c3 = 1.24) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_oil_spot_137",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_137_defect_002 detected a Oil Spot anomaly. The continuous severity score is 51.0 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 36.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 51.0 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.39%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.76. The split-conformal 95% prediction interval is [47.7, 54.3] (width: 6.6 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_waist_folding_287",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_waist_folding_287_defect_001 detected a Waist Folding anomaly. The continuous severity score is 65.1 (Critical grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Waist Folding (detection confidence: 60.7%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 65.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Critical'. This score represents a 2D morphological proxy based on defect area ratio (45.28%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 4.01. The split-conformal 95% prediction interval is [47.8, 82.3] (width: 34.5 points). The elevated interval width indicates increased predictive uncertainty.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_welding_line_043",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_welding_line_043_defect_001 detected a Welding Line anomaly. The continuous severity score is 63.5 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 59.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 63.5 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (3.1%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.09. The split-conformal 95% prediction interval is [58.8, 68.2] (width: 9.4 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_silk_spot_176",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_silk_spot_176_defect_001 detected a Silk Spot anomaly with high confidence (64.4%). The continuous severity score is 59.8 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Silk Spot (detection confidence: 64.4%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 59.8 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (3.07%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.25. The split-conformal 95% prediction interval is [54.4, 65.1] (width: 10.8 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (59.8) and uncertainty (\u03c3 = 1.25) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_crease_241",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crease_241_defect_001 detected a Welding Line anomaly. The continuous severity score is 55.2 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 38.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 55.2 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (2.59%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.88. The split-conformal 95% prediction interval is [51.4, 58.9] (width: 7.5 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_inclusion_201",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_inclusion_201_defect_001 detected a Oil Spot anomaly. The continuous severity score is 50.7 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 49.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 50.7 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.25%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.16. The split-conformal 95% prediction interval is [45.7, 55.7] (width: 10.0 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_crescent_gap_075",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crescent_gap_075_defect_001 detected a Crescent Gap anomaly with high confidence (78.0%). The continuous severity score is 56.3 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Crescent Gap (detection confidence: 78.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 56.3 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.64%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.38. The split-conformal 95% prediction interval is [50.4, 62.2] (width: 11.9 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (HIGH_CONFIDENCE). Defect severity (56.3) and uncertainty (\u03c3 = 1.38) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_crescent_gap_078",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crescent_gap_078_defect_001 detected a Crescent Gap anomaly. The continuous severity score is 70.5 (Critical grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Crescent Gap (detection confidence: 67.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 70.5 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Critical'. This score represents a 2D morphological proxy based on defect area ratio (2.53%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.51. The split-conformal 95% prediction interval is [64.1, 77.0] (width: 13.0 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_waist_folding_288",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_waist_folding_288_defect_001 detected a Waist Folding anomaly with high confidence (60.0%). The continuous severity score is 56.3 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Waist Folding (detection confidence: 60.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 56.3 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (27.83%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.20. The split-conformal 95% prediction interval is [51.2, 61.5] (width: 10.3 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (56.3) and uncertainty (\u03c3 = 1.20) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_punching_hole_009",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_009_defect_001 detected a Punching Hole anomaly. The continuous severity score is 41.5 (Moderate grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Punching Hole (detection confidence: 30.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 41.5 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Moderate'. This score represents a 2D morphological proxy based on defect area ratio (0.09%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 2.03. The split-conformal 95% prediction interval is [32.8, 50.2] (width: 17.4 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_oil_spot_145",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_145_defect_001 detected a Oil Spot anomaly. The continuous severity score is 45.6 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 29.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 45.6 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.3%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.21. The split-conformal 95% prediction interval is [40.4, 50.8] (width: 10.4 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_silk_spot_170",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_silk_spot_170_defect_001 detected a Silk Spot anomaly. The continuous severity score is 54.0 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Silk Spot (detection confidence: 20.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 54.0 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (19.74%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.91. The split-conformal 95% prediction interval is [50.1, 57.9] (width: 7.8 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_rolled_pit_212",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_212_defect_001 detected a Oil Spot anomaly with high confidence (59.5%). The continuous severity score is 55.3 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 59.5%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 55.3 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.78%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.83. The split-conformal 95% prediction interval is [51.7, 58.8] (width: 7.1 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (55.3) and uncertainty (\u03c3 = 0.83) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_oil_spot_139",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_139_defect_001 detected a Oil Spot anomaly with high confidence (68.3%). The continuous severity score is 54.4 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 68.3%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 54.4 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.52%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.93. The split-conformal 95% prediction interval is [50.4, 58.5] (width: 8.0 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (54.4) and uncertainty (\u03c3 = 0.93) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_rolled_pit_217",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_217_defect_001 detected a Welding Line anomaly. The continuous severity score is 60.8 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 45.9%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 60.8 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (1.52%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.61. The split-conformal 95% prediction interval is [53.8, 67.7] (width: 13.8 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_oil_spot_142",
+   "defect_id": 6,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_142_defect_006 detected a Oil Spot anomaly. The continuous severity score is 38.2 (Moderate grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 24.7%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 38.2 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Moderate'. This score represents a 2D morphological proxy based on defect area ratio (0.24%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 2.30. The split-conformal 95% prediction interval is [28.3, 48.0] (width: 19.7 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_punching_hole_018",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_018_defect_001 detected a Punching Hole anomaly with high confidence (65.4%). The continuous severity score is 43.5 (Moderate grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Punching Hole (detection confidence: 65.4%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 43.5 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Moderate'. This score represents a 2D morphological proxy based on defect area ratio (0.11%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.57. The split-conformal 95% prediction interval is [36.8, 50.2] (width: 13.5 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (43.5) and uncertainty (\u03c3 = 1.57) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_punching_hole_006",
+   "defect_id": 3,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_006_defect_003 detected a Oil Spot anomaly. The continuous severity score is 54.3 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 21.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 54.3 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.9%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.75. The split-conformal 95% prediction interval is [51.1, 57.5] (width: 6.4 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_rolled_pit_229",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_229_defect_001 detected a Rolled Pit anomaly. The continuous severity score is 43.7 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Rolled Pit (detection confidence: 41.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 43.7 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.25%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.88. The split-conformal 95% prediction interval is [39.9, 47.5] (width: 7.6 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_welding_line_030",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_welding_line_030_defect_001 detected a Crescent Gap anomaly. The continuous severity score is 70.7 (Critical grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Crescent Gap (detection confidence: 64.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 70.7 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Critical'. This score represents a 2D morphological proxy based on defect area ratio (2.22%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.79. The split-conformal 95% prediction interval is [63.0, 78.3] (width: 15.3 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_crescent_gap_065",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crescent_gap_065_defect_001 detected a Crescent Gap anomaly. The continuous severity score is 63.4 (Critical grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Crescent Gap (detection confidence: 80.4%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 63.4 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Critical'. This score represents a 2D morphological proxy based on defect area ratio (1.27%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 2.02. The split-conformal 95% prediction interval is [54.8, 72.1] (width: 17.3 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "rule_based",
+   "specimen": "gc10_welding_line_055",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_welding_line_055_defect_001 detected a Welding Line anomaly with high confidence (59.3%). The continuous severity score is 59.9 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 59.3%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 59.9 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (3.14%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.95. The split-conformal 95% prediction interval is [51.6, 68.3] (width: 16.7 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (59.9) and uncertainty (\u03c3 = 1.95) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_welding_line_039",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": false,
+   "n_numbers": 11,
+   "unsupported_numbers": [
+    "-2047.6",
+    "-632.1",
+    "6.25",
+    "-64.4",
+    "7"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "High welding_line defect at 1315.1-2047.6 pixels on 556.6-632.1 pixels.",
+    "defect_interpretation": "The 2D welding line defect is 9.71 times wider than its average aspect ratio of 6.25.",
+    "severity_interpretation": "A 56.9% confidence level indicates a High continuous severity score and an ordinal grade of High.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation is 1.03, indicating 95% confidence intervals of 55.6-64.4.",
+    "explainability_interpretation": "Grad-CAM's target layer is the Grad-CAM Stage 7 high activation localized inside the bounding box for welding_line.",
+    "qc_recommendation": "Accept"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_silk_spot_167",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": false,
+   "n_numbers": 8,
+   "unsupported_numbers": [
+    "-62.3"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "A 1.84% silk-spot defect was detected with a continuous severity score of 58.0 and a 95% conformal prediction interval of 53.7-62.3.",
+    "defect_interpretation": "A 1.84% silk-spot defect was identified based on a 2D optical surface imagery feature extraction.",
+    "severity_interpretation": "The predicted continuous severity score is 58.0, indicating a High severity level.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation is 0.99, indicating a moderate level of epistemic uncertainty.",
+    "explainability_interpretation": "Grad-CAM activations and Integrated Gradients features indicate model attribution focus, focusing on the silk-spot feature.",
+    "qc_recommendation": "Accept"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_rolled_pit_235",
+   "defect_id": 2,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 7,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Concise executive overview of the defect and inspection finding.\nThe crease defect is classified as a High-level defect based on the confidence of 22.8% and the geometric proxy score of 72.8. The 95% Conformal Prediction Interval suggests a medium to high risk of potential root causes being exploratory metallurgical hypotheses requiring destructive validation.",
+    "defect_interpretation": "Morphological visual description of the detected defect class based on standards. The crease defect appears as a linear protrusion with a small area percentage and aspect ratio of 3.82.",
+    "severity_interpretation": "Interpretation of predicted continuous severity score and ordinal grade. The continuous severity score is in the High range, indicating a critical level of defect severity. The ordinal grade is High.",
+    "uncertainty_interpretation": "Interpretation of MC Dropout std and 95% conformal prediction interval. The MC Dropout std is 1.31, indicating a moderate level of uncertainty. The 95% Conformal Prediction Interval suggests a medium to high risk of potential root causes being exploratory metallurgical hypotheses requiring destructive validation.",
+    "explainability_interpretation": "Description of Grad-CAM visual focus and top contributing tabular descriptors. The Grad-CAM target layer indicates the features responsible for the detection, while the top tabular features provide additional context. The focus is on the geometric proxy score and defect area percentage.",
+    "qc_recommendation": "Operational recommendation (e.g. Accept, Flag for Human Review, Quarantine, Follow-up testing). Given the high-level defect classification and potential root causes being exploratory metallurgical hypotheses, it is recommended to follow standard mill QA procedures and visually inspect the area in question."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_inclusion_193",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "A 24.0% confidence level 2D optical surface image revealed a Type A sulfide inclusion with an 0.07% defect area percentage and an aspect ratio of 1.30, located in the upper right quadrant of the steel surface. The continuous severity score is 16.6, classifying this defect as Low. The 95% conformal prediction interval [6.2, 26.9] indicates that the predicted probability of this defect occurring is between 6.2% and 26.9%. This defect does not meet the recommended follow-up method of ASTM E45 Method A for Type A sulfides. The QC status is still Human Review Required due to the lack of sufficient information to justify an acceptance or quarantine status.",
+    "defect_interpretation": "The detected inclusion is a Type A sulfide, which is a common alloying element that can form in steel when certain conditions are met. The inclusion is located in the upper right quadrant of the steel surface, which suggests that it may have formed as a result of refractory erosion or spalling from ladle, tundish, or submerged entry nozzle (SEN).",
+    "severity_interpretation": "The continuous severity score of 16.6 indicates a Low classification for this defect. The ordinal grade of Low also confirms this classification.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation (2.42) and 95% conformal prediction interval [6.2, 26.9] provide information about the epistemic and aleatoric uncertainty of this prediction. The MC Dropout std epistemic is used to quantify the uncertainty in the model output, while the 95% conformal prediction interval provides a range of possible values within which the true value is likely to lie.",
+    "explainability_interpretation": "The Grad-CAM attribution analysis indicates that the model focused on features [7] as the primary contributor to the prediction of this inclusion. The top-tabular features [defect area percentage, local contrast, glcm contrast, aspect ratio] also played a role in the prediction.",
+    "qc_recommendation": "The QC status is still Human Review Required due to the lack of sufficient information to justify an acceptance or quarantine status. Follow-up testing using ASTM E45 Method A or other relevant methods is recommended to determine the stability and accuracy of the detection."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_punching_hole_026",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_026_defect_001 detected a Punching Hole anomaly with high confidence (72.6%). The continuous severity score is 49.2 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Punching Hole (detection confidence: 72.6%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 49.2 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.1%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.80. The split-conformal 95% prediction interval is [41.5, 57.0] (width: 15.5 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (49.2) and uncertainty (\u03c3 = 1.80) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_waist_folding_291",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 15,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Waist folding defect at waist waist level with a 14.23% defect area percentage and aspect ratio of 1.32, classifying as High severity with a continuous score of 60.2 and 66.0 geometric proxy scores. 88.1% confidence in detection, but requires human review due to insufficient data to determine 3D defect depth or steel thickness loss.",
+    "defect_interpretation": "Waist folding defect, 14.23% defect area percentage, 1.32 aspect ratio, classified as High severity with waist waist level location.",
+    "severity_interpretation": "Continuous score of 60.2 (out of 100), 66.0 geometric proxy score, and 88.1% confidence in detection, all classified as High.",
+    "uncertainty_interpretation": "MC Dropout std epistemic is 3.85, conformal prediction interval is [43.7, 76.8], and interval width is 33.1, all indicating model uncertainty is significant but limited to 2D optical surface imagery.",
+    "explainability_interpretation": "Grad-CAM target layer features [7] and focus are localized inside the bounding box for waist folding, with top tabular features being defect area percentage, local contrast, glcm contrast, and aspect ratio.",
+    "qc_recommendation": "HUMAN_REVIEW_REQUIRED"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_crease_249",
+   "defect_id": 2,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 9,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [
+    "crease"
+   ],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Welding Line Crease: High Severity. Continuous Severity score: 62.4. Bounding box is 1.83% of the surface area. Aspect ratio of 29.19. Requires human review due to insufficient data.",
+    "defect_interpretation": "The detected defect is a welding line crease, classified as High Severity. The continuous severity score of 62.4 indicates a high level of damage.",
+    "severity_interpretation": "The predicted continuous severity score of 62.4 corresponds to High Severity, indicating a significant level of damage.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation of 1.55 indicates epistemic uncertainty in the prediction, while the 95% conformal prediction interval [55.7, 69.0] provides a range of possible values.",
+    "explainability_interpretation": "The Grad-CAM visual focus on features [7] and the top tabular descriptors [defect area percentage, local contrast, glcm contrast, aspect ratio] contribute to the model attribution.",
+    "qc_recommendation": "HUMAN_REVIEW_REQUIRED due to insufficient data to confirm the defect classification. Follow standard mill QA procedures to investigate and verify the presence of the defect."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_oil_spot_126",
+   "defect_id": 4,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_126_defect_004 detected a Oil Spot anomaly. The continuous severity score is 46.1 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 40.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 46.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.27%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.28. The split-conformal 95% prediction interval is [40.5, 51.6] (width: 11.0 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_inclusion_193",
+   "defect_id": 2,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 16,
+   "unsupported_numbers": [
+    "4.6",
+    "7",
+    "90.2",
+    "7"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Inclusion defect detected in a 108.8x44.6 mm square section with a 5.8x0 mm bounding box, 0.22% defect area, and 2.31 aspect ratio. Continuous severity score is 39.7/100 and ordinal grade is Moderate. The defect area percentage is 0.22%. The geometric proxy score is 50.6. The Monte Carlo Dropout standard deviation is 2.28, and the 95% conformal prediction interval is [29.9, 49.4]. The QC status is HUMAN_REVIEW_REQUIRED due to human review requirements. Explanation: Inclusion defect is likely due to refractory erosion or spalling from ladle, tundish, or submerged entry nozzle (SEN). Further investigation is recommended.",
+    "defect_interpretation": "The detected inclusion is a Type A sulfide inclusion with a size distribution consistent with a micro-inclusion chart rating of 7.",
+    "severity_interpretation": "The continuous severity score suggests a moderate level of severity, and the ordinal grade indicates a level of risk.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation provides an estimate of the uncertainty in the prediction, with a 95% confidence interval suggesting a confidence level of 90.2%.",
+    "explainability_interpretation": "Grad-CAM Stage 7 high activation localized inside the bounding box for inclusion provides visual evidence of the defect, while the top tabular features suggest the presence of a micro-inclusion.",
+    "qc_recommendation": "HUMAN_REVIEW_REQUIRED"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_rolled_pit_231",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 14,
+   "unsupported_numbers": [
+    "231",
+    "-2047.9",
+    "11"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Rolled-pit defect (inclusion) 231 on steel surface, with a continuous severity score of 46.1 and an ordinal grade of High. The defect area percentage is 0.58%, with an aspect ratio of 2.27. This defect is classified as inclusion, with a confidence level of 28.9%. The defect area is 1957.3 pixels, and the bounding box is 70.7-2047.9 pixels. The severity is High, and the uncertainty is quantified by a Monte Carlo Dropout standard deviation of 0.98 and a 95% conformal prediction interval of [41.9, 50.3]. The quality control triage status is Human Review Required, and the explainability attributions point to a Grad-CAM target layer for the inclusion feature, with a focus localized within the bounding box. This defect meets the suggested preventive actions from the metallurgical reference, with recommended follow-up methods including ASTM E45 Method A and Automated SEM-EDS inclusion characterization. The defect is applicable to standards such as ASTM E45, ISO 4967, and ASM Handbook Vol 11. Human review is required for this defect.",
+    "defect_interpretation": "Inclusion in the steel surface, which is a type of non-metallic inclusions.",
+    "severity_interpretation": "High continuous severity score and ordinal grade indicate a significant defect.",
+    "uncertainty_interpretation": "Monte Carlo Dropout standard deviation and 95% conformal prediction interval provide a reasonable estimate of uncertainty.",
+    "explainability_interpretation": "Grad-CAM attributions point to the inclusion feature's Grad-CAM target layer, with a localized focus within the bounding box.",
+    "qc_recommendation": "Human review required"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_rolled_pit_229",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_rolled_pit_229_defect_002 detected a Water Spot anomaly. The continuous severity score is 56.8 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Water Spot (detection confidence: 28.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 56.8 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.56%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.01. The split-conformal 95% prediction interval is [52.5, 61.1] (width: 8.6 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_crease_247",
+   "defect_id": 2,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 36,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "A 2.37% crease defect was detected in the specimen with a confidence of 30.0% and a continuous severity score of 58.1. The defect area is 7.06% of the total specimen area and is located at the top-left corner. The aspect ratio of the defect is 7.06. The 95% conformal prediction interval is [52.9, 63.4] with a width of 10.6 pixels. The defect's geometric proxy score is 73.3. This defect is classified as 'High' and requires human review. The explainability attributions highlight the Grad-CAM target layer, Grad-CAM Stage 7 high activation localized inside the bounding box for crease, and the top-tabular features: defect area percentage, local contrast, glcm contrast, and aspect ratio. The domain metallurgical reference suggests that the defect is likely due to unknown causes and recommends follow-up testing and visual inspection.",
+    "defect_interpretation": "A 2.37% crease defect was detected in the specimen with a confidence of 30.0% and a continuous severity score of 58.1. The defect area is 7.06% of the total specimen area and is located at the top-left corner. The aspect ratio of the defect is 7.06. The 95% conformal prediction interval is [52.9, 63.4] with a width of 10.6 pixels. The defect's geometric proxy score is 73.3. This defect is classified as 'High' and requires human review. The explainability attributions highlight the Grad-CAM target layer, Grad-CAM Stage 7 high activation localized inside the bounding box for crease, and the top-tabular features: defect area percentage, local contrast, glcm contrast, and aspect ratio. The domain metallurgical reference suggests that the defect is likely due to unknown causes and recommends follow-up testing and visual inspection.",
+    "severity_interpretation": "A 2.37% crease defect was detected in the specimen with a confidence of 30.0% and a continuous severity score of 58.1. The defect area is 7.06% of the total specimen area and is located at the top-left corner. The aspect ratio of the defect is 7.06. The 95% conformal prediction interval is [52.9, 63.4] with a width of 10.6 pixels. The defect's geometric proxy score is 73.3. This defect is classified as 'High' and requires human review. The explainability attributions highlight the Grad-CAM target layer, Grad-CAM Stage 7 high activation localized inside the bounding box for crease, and the top-tabular features: defect area percentage, local contrast, glcm contrast, and aspect ratio. The domain metallurgical reference suggests that the defect is likely due to unknown causes and recommends follow-up testing and visual inspection.",
+    "uncertainty_interpretation": "The continuous severity score and geometric proxy score of the defect are 2D optical proxy measurements that do not measure 3D defect depth or steel thickness loss. The 95% conformal prediction interval is a 2D surface interval that does not measure 3D defect depth or steel thickness loss. The explainability attributions highlight the Grad-CAM target layer, Grad-CAM Stage 7 high activation localized inside the bounding box for crease, and the top-tabular features: defect area percentage, local contrast, glcm contrast, and aspect ratio.",
+    "explainability_interpretation": "The explainability attributions highlight the Grad-CAM target layer, Grad-CAM Stage 7 high activation localized inside the bounding box for crease, and the top-tabular features: defect area percentage, local contrast, glcm contrast, and aspect ratio. The domain metallurgical reference suggests that the defect is likely due to unknown causes and recommends follow-up testing and visual inspection.",
+    "qc_recommendation": "Human review is required for this inspection. The quality control triage indicates that this inspection requires human review."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_welding_line_056",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 1,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Concise executive overview of the defect class based on standards.",
+    "defect_interpretation": "Morphological visual description of the detected crescent gap class based on 2D optical proxy.",
+    "severity_interpretation": "Interpretation of predicted continuous severity score and ordinal grade.",
+    "uncertainty_interpretation": "Interpretation of MC Dropout std and 95% conformal prediction interval.",
+    "explainability_interpretation": "Description of Grad-CAM visual focus and top contributing tabular descriptors.",
+    "qc_recommendation": "Operational recommendation: Accept"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_water_spot_097",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": false,
+   "n_numbers": 11,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "A 0.56% defect class 'water_spot' is identified in the visual inspection of steel strip surface.",
+    "defect_interpretation": "A water spot, classified as 'water_spot', is observed at the 757.5 pixel mark with a 51.7% confidence level.",
+    "severity_interpretation": "A continuous severity score of 54.3 out of 100 is assigned, indicating a High severity level.",
+    "uncertainty_interpretation": "{\"mc_dropout_std_epistemic\": 0.8, \"conformal_prediction_interval_95pct\": [50.9, 57.8], \"conformal_interval_width\": 6.9}",
+    "explainability_interpretation": "Grad-CAM activations indicate that the defect is primarily attributed to the feature 'defect_area_percentage', which is 0.56% of the total area.",
+    "qc_recommendation": "Accept"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_rolled_pit_226",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 20,
+   "unsupported_numbers": [
+    "16.6",
+    "50.7",
+    "7"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Rolled pit defect detected on 267.9x416.6x450.7 pixels, 0.41% defect area, aspect ratio of 1.72, 47.2% continuous severity, 64.6 geometric proxy score, 0.92 epistemic uncertainty standard deviation, and 95% conformal prediction interval with width 7.9.",
+    "defect_interpretation": "A rolled pit defect is observed at the specified location, measuring 0.41% of the total area and located at a high continuity score. The defect's aspect ratio is 1.72, indicating a potential structural issue.",
+    "severity_interpretation": "The predicted continuous severity score is 47.2%, corresponding to a high-grade defect. The geometric proxy score of 64.6 suggests that the defect is significant.",
+    "uncertainty_interpretation": "{\"mc_dropout_std_epistemic\": 0.92, \"conformal_prediction_interval_95pct\": [43.2, 51.1], \"conformal_interval_width\": 7.9}",
+    "explainability_interpretation": "{\"gradcam_target_layer\": \"features[7]\", \"gradcam_focus\": \"Grad-CAM Stage 7 high activation localized inside bounding box for rolled_pit\", \"top_tabular_features\": [\"defect_area_percentage\", \"local_contrast\", \"glcm_contrast\", \"aspect_ratio\"]}",
+    "qc_recommendation": "HUMAN_REVIEW_REQUIRED"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_punching_hole_021",
+   "defect_id": 2,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_021_defect_002 detected a Welding Line anomaly with high confidence (56.4%). The continuous severity score is 59.7 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 56.4%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 59.7 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (3.06%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.97. The split-conformal 95% prediction interval is [55.6, 63.9] (width: 8.3 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (59.7) and uncertainty (\u03c3 = 0.97) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_oil_spot_131",
+   "defect_id": 3,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_131_defect_003 detected a Oil Spot anomaly. The continuous severity score is 41.8 (Moderate grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 31.8%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 41.8 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Moderate'. This score represents a 2D morphological proxy based on defect area ratio (0.18%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.88. The split-conformal 95% prediction interval is [33.7, 49.8] (width: 16.2 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_water_spot_119",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": false,
+   "n_numbers": 7,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Concise executive overview of the defect and inspection finding. The 80.8% confidence level suggests a high likelihood of a water spot defect.",
+    "defect_interpretation": "A water spot was visually detected on the surface of the steel strip, with a 1.78% defect area percentage and an aspect ratio of 1.48.",
+    "severity_interpretation": "The continuous severity score of 56.7 indicates a high severity classification.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation of 1.24 provides epistemic uncertainty, while the 95% conformal prediction interval suggests a high confidence level.",
+    "explainability_interpretation": "The Grad-CAM visual attribution suggests that the water spot defect is primarily caused by a high activation localized inside the bounding box.",
+    "qc_recommendation": "Operational recommendation: Accept."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_oil_spot_137",
+   "defect_id": 2,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 16,
+   "unsupported_numbers": [
+    "05.7",
+    "046.8",
+    "74.7",
+    "1.9",
+    "7.0",
+    "-54.3"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Oil spot defect detection at 1918.3x705.7x2046.8x974.7 pixels, 0.39% defect area percentage, 2.09 aspect ratio, 36.0% confidence level, 51.0 continuous severity score, High ordinal grade.",
+    "defect_interpretation": "Oil spot visible on the surface, approximately 1.9 mm long and 7.0 mm wide, with a 0.39% defect area percentage.",
+    "severity_interpretation": "Continuous severity score of 51.0, indicating High-grade damage.",
+    "uncertainty_interpretation": "95% conformal prediction interval: 47.7-54.3, suggesting a relatively low uncertainty level.",
+    "explainability_interpretation": "Grad-CAM attribution focuses on the Grad-CAM Stage 7 high activation localized inside the bounding box for oil spot, with the top contributing tabular descriptors being defect area percentage, local contrast, and aspect ratio.",
+    "qc_recommendation": "HUMAN_REVIEW_REQUIRED"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_waist_folding_287",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_waist_folding_287_defect_001 detected a Waist Folding anomaly. The continuous severity score is 65.1 (Critical grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Waist Folding (detection confidence: 60.7%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 65.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Critical'. This score represents a 2D morphological proxy based on defect area ratio (45.28%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 4.01. The split-conformal 95% prediction interval is [47.8, 82.3] (width: 34.5 points). The elevated interval width indicates increased predictive uncertainty.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_welding_line_043",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_welding_line_043_defect_001 detected a Welding Line anomaly. The continuous severity score is 63.5 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Welding Line (detection confidence: 59.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 63.5 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (3.1%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.09. The split-conformal 95% prediction interval is [58.8, 68.2] (width: 9.4 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_silk_spot_176",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_silk_spot_176_defect_001 detected a Silk Spot anomaly with high confidence (64.4%). The continuous severity score is 59.8 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Silk Spot (detection confidence: 64.4%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 59.8 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (3.07%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.25. The split-conformal 95% prediction interval is [54.4, 65.1] (width: 10.8 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (59.8) and uncertainty (\u03c3 = 1.25) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_crease_241",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 10,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Welding_line defect (2.59% defect area) with a 55.2% continuous severity score, classified as High by the 66.7% geometric proxy score.",
+    "defect_interpretation": "A 2.59% defect area is present along the welding line, which is classified as High severity by the 66.7% geometric proxy score.",
+    "severity_interpretation": "The continuous severity score of 55.2% corresponds to a High level of severity.",
+    "uncertainty_interpretation": "The 95% conformal prediction interval [lower, upper] of 51.4 to 58.9 provides a confidence interval of 7.5 for the true defect area.",
+    "explainability_interpretation": "Grad-CAM activations indicate that the defect area is primarily attributed to a high activation localized inside the bounding box for welding_line, with top contributing tabular descriptors being defect area percentage, local contrast, and aspect ratio.",
+    "qc_recommendation": "Human review is required to validate the defect classification and severity assessment."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_inclusion_201",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 4,
+   "unsupported_numbers": [
+    "-100",
+    "7"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Morphological visual description of the detected oil-spot class based on standards.",
+    "defect_interpretation": "Visual feature of the oil-spot class, within specified bounding box.",
+    "severity_interpretation": "Predicted continuous severity score (0-100) and ordinal grade (High)",
+    "uncertainty_interpretation": "Grad-CAM visual focus (layer) and top contributing tabular descriptors (features)",
+    "explainability_interpretation": "Grad-CAM Stage 7 high activation localized inside bounding box for oil-spot, Grad-CAM Stage 4 low activation outside bounding box.",
+    "qc_recommendation": "Operational recommendation: Accept, as it meets the specified standards."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_crescent_gap_075",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crescent_gap_075_defect_001 detected a Crescent Gap anomaly with high confidence (78.0%). The continuous severity score is 56.3 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Crescent Gap (detection confidence: 78.0%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 56.3 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.64%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.38. The split-conformal 95% prediction interval is [50.4, 62.2] (width: 11.9 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (HIGH_CONFIDENCE). Defect severity (56.3) and uncertainty (\u03c3 = 1.38) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_crescent_gap_078",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_crescent_gap_078_defect_001 detected a Crescent Gap anomaly. The continuous severity score is 70.5 (Critical grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Crescent Gap (detection confidence: 67.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 70.5 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Critical'. This score represents a 2D morphological proxy based on defect area ratio (2.53%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.51. The split-conformal 95% prediction interval is [64.1, 77.0] (width: 13.0 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_waist_folding_288",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": false,
+   "n_numbers": 17,
+   "unsupported_numbers": [
+    "-100",
+    "7",
+    "7"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Waist folding defect with a defect area percentage of 27.83% and aspect ratio of 1.23. Continuous severity score is 56.3 and ordinal grade is High.",
+    "defect_interpretation": "Waist folding defect, detected by 2D optical surface imagery with a bounding box of 0.0 to 1110.4 pixels.",
+    "severity_interpretation": "Continuous severity score of 56.3 is within the range of 0-100 and corresponds to a High ordinal grade.",
+    "uncertainty_interpretation": "Monte Carlo Dropout standard deviation of 1.2 is within the range of [51.2, 61.5] and the 95% conformal prediction interval is [51.2, 61.5] with a width of 10.3.",
+    "explainability_interpretation": "Grad-CAM activation stage 7 high is localized within the bounding box for waist_folding and contributes to the Grad-CAM Stage 7 high attribution.",
+    "qc_recommendation": "Accept as is, no further human review required."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_punching_hole_009",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 22,
+   "unsupported_numbers": [
+    "957.7",
+    "957.7"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Punching hole defect (class = punching_hole) detected with 30.2% confidence, 0.09% defect area percentage, and 2.61 aspect ratio. Continuous severity score is 41.5/100, indicating Moderate severity. Conformal prediction interval is [32.8, 50.2], with a width of 17.4 pixels. The defect is 1843.3x0.0x1957.7 pixels in size. The area is 43.9% of the total surface area. Potential causes include Unknown causes. The recommended preventive action is to follow standard mill QA. The suggested follow-up method is Visual inspection.",
+    "defect_interpretation": "The detected defect is a punching hole with a size of 1843.3x0.0x1957.7 pixels, 0.09% of the total surface area, and 43.9% defect area percentage.",
+    "severity_interpretation": "The predicted continuous severity score is 41.5/100, indicating Moderate severity.",
+    "uncertainty_interpretation": "The Conformal prediction interval is [32.8, 50.2], indicating a 17.4 pixel width, which is within the expected range.",
+    "explainability_interpretation": "The Grad-CAM visual focus is for the punching_hole target layer, and the top tabular features are defect area percentage, local contrast, and aspect ratio.",
+    "qc_recommendation": "OPERATIONAL_RECOMMENDATION: Accept, Human Review Required."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_oil_spot_145",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 14,
+   "unsupported_numbers": [
+    "145",
+    "5"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Oil spot defect detected in section 145, 0.30% defect area, aspect ratio 1.57, 29.0% confidence level.",
+    "defect_interpretation": "Oil spot visual defect with area of 0.30% and aspect ratio of 1.57.",
+    "severity_interpretation": "High continuous severity score of 45.6, 100% confidence level, and geometric proxy score of 60.1.",
+    "uncertainty_interpretation": "{\"mc_dropout_std_epistemic\": 1.21, \"conformal_prediction_interval_95pct\": [40.4, 50.8], \"conformal_interval_width\": 10.4}",
+    "explainability_interpretation": "Grad-CAM target layer features [7] and top contributing tabular descriptors: defect area percentage, local contrast, glcm contrast, and aspect ratio.",
+    "qc_recommendation": "HUMAN_REVIEW_REQUIRED"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_silk_spot_170",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": true,
+   "n_numbers": 13,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_silk_spot_170_defect_001 detected a Silk Spot anomaly. The continuous severity score is 54.0 (High grade). Quality control triage flagged this defect as HUMAN_REVIEW_REQUIRED, mandating certified human inspector review prior to material disposition.",
+    "defect_interpretation": "Detected defect is classified as Silk Spot (detection confidence: 20.2%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 54.0 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (19.74%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.91. The split-conformal 95% prediction interval is [50.1, 57.9] (width: 7.8 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: MANDATORY HUMAN REVIEW REQUIRED (HUMAN_REVIEW_REQUIRED). Automated clearance is suspended. Recommend immediate physical inspection by plant QA personnel in accordance with EN 10163. Suggested follow-up procedures: Visual re-inspection, Optical microscopy."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_rolled_pit_212",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": false,
+   "n_numbers": 7,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [
+    "rolled_pit"
+   ],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Rolled pit defect in oil spot with 0.78% defect area and 1.13 aspect ratio.",
+    "defect_interpretation": "Morphological visual description of the detected defect class as an oil spot, consistent with the 2D optical proxy provided.",
+    "severity_interpretation": "Predicted continuous severity score of 55.3 and ordinal grade of High, indicating a moderate to high level of risk.",
+    "uncertainty_interpretation": "MC Dropout standard deviation of 0.83 and 95% conformal prediction interval [51.7, 58.8], providing some confidence in the model's predictions.",
+    "explainability_interpretation": "Grad-CAM activation for oil spot indicates high importance in the feature space, with a localized high activation within the bounding box for oil spot. Top tabular descriptors include defect area percentage, local contrast, and aspect ratio.",
+    "qc_recommendation": "MODERATE_CONFIDENCE"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_oil_spot_139",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_oil_spot_139_defect_001 detected a Oil Spot anomaly with high confidence (68.3%). The continuous severity score is 54.4 (High grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Oil Spot (detection confidence: 68.3%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 54.4 on a 0\u2013100 scale, corresponding to an ordinal grade of 'High'. This score represents a 2D morphological proxy based on defect area ratio (0.52%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.93. The split-conformal 95% prediction interval is [50.4, 58.5] (width: 8.0 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (54.4) and uncertainty (\u03c3 = 0.93) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_rolled_pit_217",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 20,
+   "unsupported_numbers": [
+    "-67.7",
+    "90.1",
+    "-100",
+    "-67.7",
+    "90.1"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "A 1.52% defect area of a rolled surface corresponds to a 67.0 geometric proxy score of 60.8, with a 95% conformal prediction interval of 53.8-67.7, indicating a High continuous severity score of 60.8.",
+    "defect_interpretation": "A localized 1.52% defect area on the rolled surface is classified as a welding line defect, with a severity of High based on the geometric proxy score of 67.0.",
+    "severity_interpretation": "The predicted continuous severity score of 60.8 corresponds to a 90.1% confidence interval of 0-100, indicating a High likelihood of structural failure.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation of 1.61 indicates epistemic uncertainty, with a 95% conformal prediction interval of 53.8-67.7 providing an estimate of the uncertainty.",
+    "explainability_interpretation": "The Grad-CAM visual focus is localized to the bounding box for welding_line, and the top contributing tabular descriptors include defect area percentage, local contrast, and aspect ratio.",
+    "qc_recommendation": "Operational recommendation: Accept, as the defect is identified through automated inspection and the classification is based on a valid metallurgical reference."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_oil_spot_142",
+   "defect_id": 6,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 15,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Oil spot defect (class: oil_spot, confidence: 24.7%, area: 0.24%, aspect_ratio: 1.61) detected with 38.2% continuous severity score and 52.5% geometric proxy score.",
+    "defect_interpretation": "A 24.7% confidence level defect was detected in the oil spot area with an 38.2% continuous severity score and 52.5% geometric proxy score.",
+    "severity_interpretation": "The 38.2% continuous severity score indicates a moderate severity level.",
+    "uncertainty_interpretation": "The MC Dropout std epistemic is 2.3 and the 95% conformal prediction interval is [28.3, 48.0] with a width of 19.7.",
+    "explainability_interpretation": "The Grad-CAM attribution focuses on the features [7] and highlights the oil spot as the primary cause.",
+    "qc_recommendation": "Operational recommendation: Accept and proceed to follow standard mill QA."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_punching_hole_018",
+   "defect_id": 1,
+   "is_fallback": true,
+   "resp_provider": "rule_based_fallback",
+   "triage_required": false,
+   "n_numbers": 16,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Specimen inspection gc10_punching_hole_018_defect_001 detected a Punching Hole anomaly with high confidence (65.4%). The continuous severity score is 43.5 (Moderate grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+    "defect_interpretation": "Detected defect is classified as Punching Hole (detection confidence: 65.4%). Typical morphology: Surface imperfection with planar morphological alteration.. Potential manufacturing hypotheses: Manufacturing rolling/handling anomalies. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+    "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 43.5 on a 0\u2013100 scale, corresponding to an ordinal grade of 'Moderate'. This score represents a 2D morphological proxy based on defect area ratio (0.11%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+    "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 1.57. The split-conformal 95% prediction interval is [36.8, 50.2] (width: 13.5 points). The interval width reflects high model confidence.",
+    "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+    "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (MODERATE_CONFIDENCE). Defect severity (43.5) and uncertainty (\u03c3 = 1.57) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_punching_hole_006",
+   "defect_id": 3,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 20,
+   "unsupported_numbers": [
+    "90.1"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "A 0.90% oil_spot defect is observed in the punch region at 1017.2 pixels, 696.1 pixels, 1254.3 pixels, and 897.0 pixels from the bounding box. The defect area is 90.1% of the total area, with an aspect ratio of 1.18. The continuous severity score is 54.3, classified as High. The geometric proxy score is 67.3, indicating a 21.2% confidence level. The Monte Carlo Dropout standard deviation (epistemic uncertainty) is 0.75, with a 95% conformal prediction interval of [51.1, 57.5]. The quality control triage status is Human Review Required, and the explanation for this requires human review. The domain metallurgical reference suggests possible causes include Unknown causes, and preventive actions include Follow standard mill QA. Further investigation is recommended.",
+    "defect_interpretation": "An oil_spot defect is present in the punch region, with a 0.90% defect area and an aspect ratio of 1.18.",
+    "severity_interpretation": "The continuous severity score is 54.3, classified as High, indicating a potential for structural integrity issues.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation (epistemic uncertainty) is 0.75, indicating potential variability in the defect size.",
+    "explainability_interpretation": "The Grad-CAM attribution focuses on the 7th feature, which is a local maximum of the Grad-CAM stage 7 output. The top tabular features are defect area percentage, local contrast, GLCM contrast, and aspect ratio.",
+    "qc_recommendation": "Human Review Required"
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_rolled_pit_229",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 7,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Rolled pit defect with high severity assessment and 95% conformal prediction interval.",
+    "defect_interpretation": "Visual inspection revealed a 1.73 aspect ratio and 25% defect area percentage in the rolling direction.",
+    "severity_interpretation": "The continuous severity score of 43.7 indicates a high probability of structural failure.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation of 0.88 indicates epistemic uncertainty, with a 95% confidence interval of 39.9 to 47.5.",
+    "explainability_interpretation": "Grad-CAM activation localized to the rolling direction for the 'rolled_pit' defect class.",
+    "qc_recommendation": "Human review required to verify the structural integrity of the steel."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_welding_line_030",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 11,
+   "unsupported_numbers": [],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Concise executive overview of the defect: Crescent gap located at the weld line. The 2.22% defect area is 2.13 times the aspect ratio.",
+    "defect_interpretation": "The detected defect class is a crescent gap, a morphological visual description of which is provided in the standards.",
+    "severity_interpretation": "The predicted continuous severity score is 70.7 out of 100, indicating a critical level of defect severity.",
+    "uncertainty_interpretation": "The MC Dropout standard deviation (epistemic uncertainty) is 1.79, and the 95% conformal prediction interval [lower, upper] is [63.0, 78.3].",
+    "explainability_interpretation": "Grad-CAM activations indicate that the model's highest activation is localized inside the bounding box for crescent_gap. Grad-CAM Stage 7 high activation is focused on the Grad-CAM target layer.",
+    "qc_recommendation": "Operational recommendation: Accept due to satisfactory defect detection and visual description."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_crescent_gap_065",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": true,
+   "n_numbers": 5,
+   "unsupported_numbers": [
+    "7"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "A 1.27% crescent gap defect was detected with a continuous severity score of 63.4 and an ordinal grade of Critical.",
+    "defect_interpretation": "A crescent gap is a type of defect characterized by a narrow and tapering region in the surface of the steel.",
+    "severity_interpretation": "The predicted continuous severity score of 63.4 indicates a high level of risk for catastrophic failure.",
+    "uncertainty_interpretation": "The MC_dropout_std_epistemic value of 2.02 indicates a moderate level of uncertainty in the defect detection.",
+    "explainability_interpretation": "The Grad-CAM attribution analysis reveals that the Grad-CAM stage 7 high activation is localized inside the bounding box for crescent_gap, suggesting that this feature is the most relevant contributing factor to the defect detection.",
+    "qc_recommendation": "Operational recommendation: Accept."
+   }
+  },
+  {
+   "provider": "ollama",
+   "specimen": "gc10_welding_line_055",
+   "defect_id": 1,
+   "is_fallback": false,
+   "resp_provider": "deepseek",
+   "triage_required": false,
+   "n_numbers": 11,
+   "unsupported_numbers": [
+    "-68.3"
+   ],
+   "wrong_class_mentions": [],
+   "triage_contradiction": false,
+   "text": {
+    "inspection_summary": "Morphological visual description of the detected defect class as a welding_line with a continuous severity score of 59.9 and a geometric proxy score of 65.6, both above the 95% conformal prediction interval with a width of 16.7 pixels.",
+    "defect_interpretation": "The defect class is identified as a welding_line based on the 2D optical proxy provided.",
+    "severity_interpretation": "The continuous severity score of 59.9 is above the 95% conformal prediction interval of 51.6-68.3, indicating a high level of confidence.",
+    "uncertainty_interpretation": "The Monte Carlo Dropout standard deviation epistemic of 1.95 is within the expected range, while the conformal prediction interval width of 16.7 pixels indicates a moderate level of uncertainty.",
+    "explainability_interpretation": "The Grad-CAM target layer features [7] highlight the Grad-CAM Stage 7 high activation localized inside the bounding box for welding_line, suggesting a top contributing tabular descriptor.",
+    "qc_recommendation": "Accept"
+   }
+  }
+ ]
+}
