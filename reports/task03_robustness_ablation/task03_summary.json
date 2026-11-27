@@ -1,0 +1,29 @@
+{
+    "task_name": "Task 03: Robustness Testing & Ablation Study",
+    "dataset_split": {
+        "test_images": 269,
+        "test_defects": 644
+    },
+    "experiment_a_robustness_summary": {
+        "total_conditions_evaluated": 21,
+        "clean_baseline_mae": 1.8244,
+        "worst_corruption_condition": "gauss_blur_2.5",
+        "worst_corruption_mae": 6.7364,
+        "best_corruption_mae": 1.8244,
+        "mean_mae_across_all_corruptions": 2.9321,
+        "conformal_coverage_min_pct": 59.63,
+        "conformal_coverage_max_pct": 95.96,
+        "conformal_coverage_mean_pct": 86.3
+    },
+    "experiment_b_ablation_summary": {
+        "full_38d_multimodal_mae": 2.1049,
+        "target_decoupled_34d_multimodal_mae": 2.3776,
+        "full_38d_rf_mae": 3.8025,
+        "target_decoupled_34d_rf_mae": 3.8375,
+        "random_seeds_evaluated": [
+            42,
+            123,
+            456
+        ]
+    }
+}

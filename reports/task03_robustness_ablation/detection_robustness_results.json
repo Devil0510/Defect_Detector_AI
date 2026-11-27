@@ -1,0 +1,50 @@
+{
+    "clean_baseline": {
+        "condition_name": "clean_baseline",
+        "corruption_family": "baseline",
+        "total_defects_detected": 586,
+        "ground_truth_test_defects": 644,
+        "detection_yield_pct": 90.99,
+        "mean_detection_confidence": 0.5694
+    },
+    "gauss_noise_15": {
+        "condition_name": "gauss_noise_15",
+        "corruption_family": "gaussian_noise",
+        "total_defects_detected": 238,
+        "ground_truth_test_defects": 644,
+        "detection_yield_pct": 36.96,
+        "mean_detection_confidence": 0.6443
+    },
+    "gauss_blur_1.5": {
+        "condition_name": "gauss_blur_1.5",
+        "corruption_family": "gaussian_blur",
+        "total_defects_detected": 497,
+        "ground_truth_test_defects": 644,
+        "detection_yield_pct": 77.17,
+        "mean_detection_confidence": 0.5918
+    },
+    "mult_brightness_0.8": {
+        "condition_name": "mult_brightness_0.8",
+        "corruption_family": "multiplicative_brightness",
+        "total_defects_detected": 583,
+        "ground_truth_test_defects": 644,
+        "detection_yield_pct": 90.53,
+        "mean_detection_confidence": 0.5661
+    },
+    "add_brightness_-40": {
+        "condition_name": "add_brightness_-40",
+        "corruption_family": "additive_brightness",
+        "total_defects_detected": 582,
+        "ground_truth_test_defects": 644,
+        "detection_yield_pct": 90.37,
+        "mean_detection_confidence": 0.5416
+    },
+    "contrast_0.70": {
+        "condition_name": "contrast_0.70",
+        "corruption_family": "contrast_variation",
+        "total_defects_detected": 529,
+        "ground_truth_test_defects": 644,
+        "detection_yield_pct": 82.14,
+        "mean_detection_confidence": 0.566
+    }
+}

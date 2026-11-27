@@ -67,19 +67,27 @@ The pipeline combines complementary computer vision and machine learning technol
                                   ⚠️ Low Confidence: Route to Metallurgist
 ```
 
+> [!IMPORTANT]
+> **What "severity" means here.** There are no human severity labels for these images. The
+> severity score is a transparent formula (EGSI) built from defect area, length, local contrast
+> and texture contrast, and the models are trained to reproduce that formula. The accuracy
+> figures below therefore measure agreement with the formula, not with an expert's judgement.
+> Treat grades as a consistent screening aid and always follow the human-review flag.
+
 ### Why These Specific Models Were Chosen:
 
 | Model / Algorithm | Role in Pipeline | Why It Was Selected |
 | :--- | :--- | :--- |
-| **YOLOv8n / YOLO11m** *(Ultralytics)* | Autonomous Object Detection | **Extreme Speed (<6 ms per image, >175 FPS)**. Handles multi-scale defects ranging from hairline scratches to wide oxidation patches with high mean precision (80.0%) and zero reliance on manual cropping. |
+| **Multimodal Severity Fusion Model** *(Dual-Branch CNN + MLP)* | **Default Production Severity Engine** | Fuses high-level visual embeddings from EfficientNet-V2 with 38-D standardized metallurgical descriptors. Reproduces the EGSI severity formula most closely of the three models (**MAE = 1.83 points**, **RMSE = 2.41 points**, **$R^2$ = 0.9840**) and ordinal sorting (**92.39% accuracy**, **QWK = 0.9613**, **Macro F1 = 0.9237**) with tight calibrated 95% conformal bounds (**11.49 points width**). |
+| **YOLOv8n / YOLO11m** *(Ultralytics)* | Autonomous Object Detection | **Extreme Speed (<6 ms per image for YOLOv8n; ~42 ms for YOLO11m)**. Weakest on crazing (AP@0.5 = 0.26) and rolled-in scale (0.52). Handles multi-scale defects ranging from hairline scratches to wide oxidation patches with high mean precision (80.0%) and zero reliance on manual cropping. |
 | **Weak ROI Segmenter** *(Adaptive Otsu + Morphology)* | Defect Boundary Isolation | Extracts precise pixel masks from bounding boxes without requiring expensive manual polygon annotations, enabling accurate 2D area and perimeter measurements. |
 | **Defect-Specific Geometric Weighting** | Physical Damage Index (EGSI) | Bridges pure deep learning with **metallurgical domain knowledge**. For instance, linear cracks (*scratches*) prioritize length and aspect ratio, while *pitted surfaces* prioritize texture and roughness. |
-| **EfficientNet-V2-S Dual-Head** *(Deep CNN)* | Neural Representation & Severity Scoring | Highly parameter-efficient deep neural network with fused-MBConv layers. The **dual-head** architecture simultaneously predicts a continuous severity score $[0, 100]$ (MAE = 3.93 pts) and discrete sorting tiers (`Low`, `Moderate`, `High`, `Critical`). |
-| **Monte Carlo Dropout ($N=25$)** | Epistemic Uncertainty Estimation | Standard deep networks are notoriously overconfident on borderline cases. Keeping dropout active at inference computes predictive variance ($\sigma$), exposing whether the model is guessing or certain. |
-| **Split Conformal Prediction** | Statistically Sound Prediction Intervals | Unlike heuristic error bars, conformal prediction provides a **mathematical guarantee of 95% coverage** on future unseen production batches. |
-| **Temperature Scaling** | Probability Calibration | Calibrates softmax confidence scores so that a predicted 90% probability corresponds to a true 90% historical accuracy rate. |
-| **Grad-CAM Heatmap Engine** | Visual Explainability | Creates thermal heatmaps showing the gradient flow of severity. Essential for quality audits, regulatory compliance, and operator trust. |
-| **Random Forest Classifier** | Feature-Based Surrogate Model | Acts as a fast, interpretable rule-verification check achieving **99.0% Critical Defect Recall** based on 38 extracted physical descriptors. |
+| **EfficientNet-V2-S Dual-Head** *(Deep CNN)* | Visual-Only Severity Alternative | Parameter-efficient deep neural network with fused-MBConv layers. Available as a legacy/comparison alternative (`--severity_model_type efficientnet`). |
+| **Monte Carlo Dropout ($N=25$)** | Epistemic Uncertainty Estimation | Standard deep networks are notoriously overconfident on borderline cases. Keeping dropout active at inference computes predictive variance ($\sigma \approx \pm 1.32$ pts for multimodal), exposing whether the model is guessing or certain. |
+| **Split Conformal Prediction** | Statistically Sound Prediction Intervals | Provides a **guaranteed 95% coverage** on unseen production batches. Dedicated multimodal calibration reduces interval width from 24–65 points down to **11.49 points** while maintaining 95.96% empirical test coverage. |
+| **Temperature Scaling** | Probability Calibration | Calibrates softmax confidence scores so that a predicted probability corresponds to a true historical accuracy rate. Calibrated $T=0.6938$ for multimodal model. |
+| **Grad-CAM Heatmap Engine** | Visual Explainability | Creates thermal heatmaps showing the gradient flow of severity. Essential for quality audits, regulatory compliance, and operator trust. Supports dual-branch visual-tabular forward passes. |
+| **Random Forest Classifier** | Feature-Based Surrogate Model | Acts as a fast, interpretable rule-verification check achieving **94.10% accuracy / 0.9694 QWK** based on 30–38 extracted physical descriptors. Available as an alternative (`--severity_model_type random_forest`). |
 
 ---
 
@@ -94,10 +102,12 @@ All parameters have sensible industrial defaults, but can be tailored to match y
 | **Input Path** | `--input_path` / `-i` | *Required* | Path to a single image file (`.jpg`, `.png`, `.bmp`, `.tif`) **OR** a folder containing multiple batch images. |
 | **Output Directory** | `--output_dir` / `-o` | `outputs/` | Target folder where 4-panel diagnostic reports and summary CSVs will be saved. |
 | **Summary CSV** | `--summary_csv` | `outputs/summary.csv` | Path to save the quantitative defect metrics table. |
+| **Severity Model Architecture** | `--severity_model_type` | `multimodal` | Severity engine choice: `multimodal` (recommended default, fuses vision + 38-D features), `efficientnet` (legacy vision-only), or `random_forest` (feature-only). |
+| **Multimodal Model Weights** | `--multimodal_weights` | `models/multimodal_severity_model.pt` | Path to the trained MultimodalSeverityFusionModel PyTorch weights. |
+| **Multimodal Feature Scaler** | `--multimodal_scaler` | `models/multimodal_feature_scaler.json` | Path to the zero-leakage training feature normalization parameters. |
+| **Multimodal Conformal Calibrator** | `--multimodal_conformal` | `models/multimodal_conformal_calibrator.json` | Dedicated multimodal conformal quantile calibrator (95% coverage, width = 11.49 pts). |
 | **YOLO Weights** | `--detector_weights` | `models/detector_yolo11m.pt` | Path to detection weights (`detector_yolo.pt` for nano, `detector_yolo11m.pt` for medium). |
-| **Neural Severity Weights** | `--neural_severity` | `models/severity_efficientnet_v2.pt` | Path to the trained EfficientNet-V2 dual-head checkpoint. |
-| **Conformal Calibrator** | `--conformal_calibrator` | `models/conformal_calibrator.json` | Calibration coefficients providing 95% coverage guarantees. |
-| **Temperature Scaler** | `--temperature_scaler` | `models/temperature_scaler.json` | Probability calibration model for ordinal classification logits. |
+| **Legacy Neural Severity Weights** | `--neural_severity` | `models/severity_efficientnet_v2.pt` | Path to the legacy EfficientNet-V2 dual-head checkpoint (used when `--severity_model_type efficientnet`). |
 | **Detection Confidence** | `--conf_threshold` | `0.20` | Minimum detector confidence to register a defect. **Lower (e.g. 0.15)** to catch extremely faint defects; **raise (e.g. 0.40)** to minimize false alarms on noisy background steel. |
 | **CLAHE Enhancement** | `--use_clahe` | `False` | Apply Contrast Limited Adaptive Histogram Equalization. **Recommended for low-contrast or poorly lit coils** to highlight micro-fissures (*crazing*). |
 | **Recursive Scan** | `--recursive` / `-r` | `False` | Recursively scan nested subfolders in batch analysis. |

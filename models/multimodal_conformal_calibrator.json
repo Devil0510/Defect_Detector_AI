@@ -1,0 +1,7 @@
+{
+    "alpha": 0.05,
+    "target_coverage": 0.95,
+    "q_hat": 4.293768485053183,
+    "is_calibrated": true,
+    "use_normalized_residuals": true
+}

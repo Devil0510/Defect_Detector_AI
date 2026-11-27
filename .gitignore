@@ -39,3 +39,8 @@ dist/
 .DS_Store
 Thumbs.db
 
+
+# Runtime scratch output (GUI uploads, temp diagnostics, ad-hoc exports)
+outputs/temp_diagnostics/
+outputs/user_uploads/
+outputs/exports/

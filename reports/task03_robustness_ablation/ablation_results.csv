@@ -1,0 +1,11 @@
+ablation_id,feature_count,description,multimodal_mae_mean,multimodal_mae_std,multimodal_r2_mean,multimodal_r2_std,multimodal_accuracy_mean,multimodal_accuracy_std,multimodal_macro_f1_mean,multimodal_macro_f1_std,multimodal_qwk_mean,multimodal_qwk_std,rf_mae_mean,rf_mae_std,rf_r2_mean,rf_r2_std,rf_accuracy_mean,rf_accuracy_std,rf_macro_f1_mean,rf_macro_f1_std,rf_qwk_mean,rf_qwk_std
+Abl-01_Full_38D,38,Full 38-D Baseline,2.1049,0.0734,0.9788,0.0017,91.25,0.32,0.9106,0.0031,0.955,0.0017,3.8025,0.0248,0.9411,0.0006,93.99,0.32,0.9379,0.0039,0.969,0.0016
+Abl-02_No_BBox,30,Drops spatial coordinates (30 features),2.0591,0.0569,0.9799,0.001,91.15,0.66,0.91,0.0074,0.9548,0.0039,3.8231,0.0163,0.9404,0.0005,93.79,0.13,0.937,0.0018,0.9679,0.0006
+Abl-03_No_Geometry,22,Drops 16 morphological features (22 features),2.7311,0.0487,0.9621,0.0013,86.85,0.92,0.8671,0.0087,0.933,0.0048,5.5907,0.1069,0.8684,0.0062,80.7,0.95,0.8012,0.0087,0.8863,0.0072
+Abl-04_No_Intensity,30,Drops 8 radiometric features (30 features),2.305,0.0514,0.974,0.0016,89.55,0.74,0.8964,0.0049,0.9464,0.0048,4.2026,0.0068,0.9238,0.0006,90.37,0.22,0.8952,0.0021,0.9473,0.0024
+Abl-05_No_Texture,32,Drops 6 GLCM/LBP texture features (32 features),2.1015,0.0725,0.979,0.0016,91.2,0.76,0.9134,0.0092,0.9549,0.004,3.8237,0.0193,0.9406,0.0005,93.07,0.29,0.9309,0.0045,0.9641,0.0015
+Abl-06_Geometry_Only,16,Only 16 morphological features,2.4009,0.0038,0.9717,0.0006,89.96,0.76,0.9,0.0079,0.9488,0.0038,5.0382,0.0214,0.8811,0.0005,87.01,0.2,0.851,0.0011,0.9219,0.001
+Abl-07_Intensity_Only,8,Only 8 intensity features,3.7612,0.0324,0.9248,0.003,82.09,0.7,0.8211,0.0046,0.9078,0.0023,10.1938,0.0713,0.5584,0.005,62.63,0.26,0.6073,0.0042,0.6605,0.0083
+Abl-08_Texture_Only,6,Only 6 texture features,3.8289,0.1419,0.9237,0.0047,83.18,0.63,0.8317,0.0084,0.913,0.0038,10.4534,0.0753,0.5343,0.005,61.18,0.71,0.5915,0.0048,0.6225,0.0084
+Abl-09_BBox_Only,8,Only 8 spatial coordinates,3.0309,0.0211,0.9534,0.0004,86.96,0.25,0.8698,0.0046,0.9334,0.0006,7.4033,0.0305,0.7585,0.0017,70.76,0.26,0.6098,0.0035,0.7997,0.0026
+Abl-10_Target_Decoupled_34D,34,Withholds the 4 target formula constituents (34 features),2.3776,0.0493,0.9725,0.0008,89.23,0.63,0.8953,0.0052,0.945,0.0033,3.8375,0.0379,0.9387,0.0008,92.65,0.07,0.9196,0.0005,0.9621,0.0004

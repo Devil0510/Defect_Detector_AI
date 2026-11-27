@@ -114,12 +114,15 @@ class TransparentSeverityIndexCalculator:
 
     def get_severity_category(self, s_score: float) -> Tuple[str, int]:
         """
-        Maps continuous severity score S in [0, 100] to 4 balanced ordinal severity grades
-        based on empirical quartile thresholds:
-        - Low: S < 25.0 (Lower Quartile)
-        - Moderate: 25.0 <= S < 45.0 (Interquartile Range - Low)
-        - High: 45.0 <= S < 62.0 (Interquartile Range - High)
-        - Critical: S >= 62.0 (Upper Quartile / Top Severity)
+        Maps continuous severity score S in [0, 100] to 4 ordinal severity grades
+        using fixed thresholds (hard-coded, not recomputed from data):
+        - Low: S < 25.0
+        - Moderate: 25.0 <= S < 45.0
+        - High: 45.0 <= S < 62.0
+        - Critical: S >= 62.0
+        On the 4,126 NEU-DET defect instances these fall at roughly the 26th, 52nd
+        and 90th percentiles of S, i.e. Low/Moderate/High/Critical hold about
+        26% / 26% / 38% / 10% of instances (not four equal quartiles).
         """
         if s_score < 25.0:
             return "Low", 0

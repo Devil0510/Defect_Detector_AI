@@ -32,8 +32,13 @@ def extract_intensity_features(image: np.ndarray, mask: np.ndarray) -> Dict[str,
     max_val = float(np.max(defect_pixels))
     range_val = max_val - min_val
 
-    skew_val = float(skew(defect_pixels)) if len(defect_pixels) > 2 else 0.0
-    kurt_val = float(kurtosis(defect_pixels)) if len(defect_pixels) > 2 else 0.0
+    skew_val = float(skew(defect_pixels)) if (len(defect_pixels) > 2 and std_val > 1e-6) else 0.0
+    kurt_val = float(kurtosis(defect_pixels)) if (len(defect_pixels) > 2 and std_val > 1e-6) else 0.0
+
+    if np.isnan(skew_val) or np.isinf(skew_val):
+        skew_val = 0.0
+    if np.isnan(kurt_val) or np.isinf(kurt_val):
+        kurt_val = 0.0
 
     bg_mean = float(np.mean(background_pixels)) if len(background_pixels) > 0 else 128.0
     # Michelson / RMS Local Contrast

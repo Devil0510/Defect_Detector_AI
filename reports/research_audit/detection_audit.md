@@ -39,3 +39,14 @@ Before claiming a complete end-to-end vision system:
 4. **Per-Class AP** across all 6 classes (`crazing`, `inclusion`, `patches`, `pitted_surface`, `rolled-in_scale`, `scratches`).
 5. **Detector Inference Latency** (ms per image on CPU vs GPU).
 6. **Detector-Feature Error Propagation**: Analysis of how detector localization errors (imperfect bounding box IoU) impact downstream feature extraction and severity scoring.
+
+---
+
+## Status Update — 2026-11-27
+
+The "not yet executed / not yet evaluated" items above are **resolved**:
+- YOLOv8n trained → `models/detector_yolo.pt`: mAP@0.5 = 0.690, mAP@0.5:0.95 = 0.382, P = 0.800, R = 0.593, 5.65 ms/image (`reports/detection_metrics.json`).
+- YOLO11m trained → `models/detector_yolo11m.pt`: mAP@0.5 = 0.708, mAP@0.5:0.95 = 0.395, P = 0.587, R = 0.695, 42.4 ms/image (`reports/detection_yolo11m_metrics.json`).
+- The inference pipeline (`scripts/run_pipeline.py`, `src/pipeline/integrated_inference.py`) now localizes defects with the trained detector rather than ground-truth XML boxes.
+- **Known reporting bug:** in both JSON files the key `per_class_map50` holds per-class **AP@0.5:0.95** (Ultralytics `box.maps`). Fixed in `scripts/evaluate_detector.py` for future runs; the frozen files are left unchanged.
+- Still open: quantitative detector → feature error-propagation analysis (item 6 above).

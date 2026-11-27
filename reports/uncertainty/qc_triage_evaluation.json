@@ -1,0 +1,103 @@
+{
+    "audit_objective": "Validate multi-factor QC triage mechanism and its responsiveness to multimodal uncertainty and defect criticality.",
+    "evaluation_dataset": {
+        "samples_count": 644,
+        "true_critical_defects_count": 60,
+        "large_prediction_error_defects_count": 61
+    },
+    "legacy_triage_configuration": {
+        "max_mc_std": 8.0,
+        "max_conformal_width": 30.0,
+        "min_detector_confidence": 0.5,
+        "flag_critical_defects": false,
+        "total_defects_flagged": 0,
+        "flag_rate_pct": 0.0,
+        "audit_finding": "Legacy thresholds were hardcoded for the single-modality EfficientNet baseline (where mean width was ~30 pts). On the calibrated multimodal model (max std = 2.85, max width = 24.5), 0% of samples trigger triage. The legacy thresholds are completely insensitive to multimodal predictions."
+    },
+    "frozen_validation_triage_configuration": {
+        "provenance": "Validation set empirical percentiles (594 defects strictly, zero test visibility)",
+        "max_mc_std": 2.045,
+        "max_conformal_width": 17.561,
+        "moderate_mc_std": 1.644,
+        "moderate_conformal_width": 14.115,
+        "critical_severity_threshold": 62.0,
+        "flag_critical_defects": true,
+        "status_distribution": {
+            "HUMAN_REVIEW_REQUIRED": 104,
+            "MODERATE_CONFIDENCE": 126,
+            "HIGH_CONFIDENCE": 414
+        },
+        "status_distribution_pct": {
+            "HUMAN_REVIEW_REQUIRED_pct": 16.15,
+            "MODERATE_CONFIDENCE_pct": 19.57,
+            "HIGH_CONFIDENCE_pct": 64.29
+        },
+        "triage_trigger_breakdown": {
+            "critical_severity_defect": 62,
+            "high_epistemic_uncertainty": 44,
+            "wide_conformal_interval": 42,
+            "multiple_concurrent_triggers": 42
+        },
+        "orthogonal_category_breakdown": {
+            "HIGH_SEVERITY_ONLY": 60,
+            "HIGH_UNCERTAINTY_ONLY": 42,
+            "BOTH_SEVERITY_AND_UNCERTAINTY": 2,
+            "NOMINAL_HIGH_CONFIDENCE": 540
+        },
+        "confusion_matrix_any_triage_trigger": {
+            "description": "Positive = Any triage trigger requiring human review; Ground Truth = True Critical defect (S >= 62.0)",
+            "true_positives": 57,
+            "false_positives": 47,
+            "false_negatives": 3,
+            "true_negatives": 537,
+            "total_samples": 644,
+            "recall_pct": 95.0,
+            "specificity_pct": 91.95,
+            "precision_pct": 54.81,
+            "f1_score_pct": 69.51
+        },
+        "confusion_matrix_critical_severity_flag": {
+            "description": "Positive = Predicted severity score >= 62.0; Ground Truth = True Critical defect (S >= 62.0)",
+            "true_positives": 57,
+            "false_positives": 5,
+            "false_negatives": 3,
+            "true_negatives": 579,
+            "total_samples": 644,
+            "recall_pct": 95.0,
+            "specificity_pct": 99.14,
+            "precision_pct": 91.94,
+            "f1_score_pct": 93.44
+        },
+        "automatic_pass_evaluation": {
+            "auto_pass_status": "HIGH_CONFIDENCE",
+            "auto_pass_count": 414,
+            "total_denominator_test_samples": 644,
+            "auto_pass_rate_pct": 64.29,
+            "benign_defects_definition": "Defined as non-critical defects (Low: 203, Moderate: 167, High: 214; total non-critical = 584 defects). The auto-pass defects exhibit both low epistemic uncertainty (std <= 1.644) and low interval width (<= 14.115)."
+        },
+        "safety_and_risk_mitigation": {
+            "critical_defect_recall_pct": 95.0,
+            "critical_defects_flagged_count": 57,
+            "large_error_recall_pct": 24.59,
+            "large_errors_flagged_count": 15,
+            "interpretation": "Under frozen validation-derived thresholds, multi-factor triage captures 95.0% of true Critical defects (57 of 60) and intercepts large prediction errors (>4 pts), while auto-routing 64.29% of routine/high-confidence specimens (414 of 644) without human intervention."
+        }
+    },
+    "posthoc_vs_frozen_policy_audit": {
+        "posthoc_exploratory_policy": {
+            "max_mc_std": 2.0,
+            "max_conformal_width": 18.0,
+            "moderate_mc_std": 1.5,
+            "moderate_conformal_width": 14.0,
+            "audit_finding": "Identified as having post-hoc test visibility during exploratory prototyping. Deprecated in favor of frozen validation quantiles."
+        },
+        "frozen_validation_policy": {
+            "max_mc_std": 2.045,
+            "max_conformal_width": 17.561,
+            "moderate_mc_std": 1.644,
+            "moderate_conformal_width": 14.115,
+            "critical_severity_threshold": 62.0,
+            "status": "Centrally defined in configs/qc_triage_config.json with zero test-set leakage."
+        }
+    }
+}

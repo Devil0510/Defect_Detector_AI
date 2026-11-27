@@ -1,0 +1,44 @@
+{
+    "task": "Task 04 \u2014 Explainability Evaluation",
+    "total_test_defects_evaluated": 644,
+    "total_unique_test_images": 269,
+    "primary_target_layer": "visual_backbone.7",
+    "comparative_target_layer": "visual_backbone.6",
+    "pointing_game": {
+        "all_defects_accuracy_pct": 79.5031055900621,
+        "random_prior_baseline_pct": 58.30433811735,
+        "delta_over_random_prior_pct": 21.19876747271211,
+        "informative_subset_accuracy_pct": 80.06814310051107,
+        "informative_random_prior_pct": 55.40435848375027
+    },
+    "localization_energy": {
+        "mean_energy_in_box_pct": 76.51183351704059,
+        "std_energy_in_box_pct": 14.69394745083752,
+        "mean_inside_bg_density_ratio": 6.51409243879268,
+        "median_inside_bg_density_ratio": 2.6279177420639455,
+        "high_coverage_crop_count": 57,
+        "high_coverage_crop_pct": 8.850931677018634
+    },
+    "cascading_parameter_randomization": {
+        "trained_model_spearman": 1.0,
+        "random_regression_head_spearman": -0.17584207515238512,
+        "random_fusion_mlp_spearman": 0.0,
+        "random_visual_proj_spearman": 0.0,
+        "random_backbone_stage7_spearman": 0.0,
+        "random_full_backbone_spearman": 0.0,
+        "random_tabular_proj_only_spearman": 0.8519240565535479
+    },
+    "occlusion_faithfulness": {
+        "morf_aupc_abs": 2.7408636892995526,
+        "lerf_aupc_abs": 1.4182257867628527,
+        "random_aupc_abs": 2.572619618651687,
+        "morf_sensitivity_advantage_ratio": 1.9326003750242506
+    },
+    "integrated_gradients_tabular": {
+        "mean_completeness_error": 0.0038542702956043708,
+        "max_completeness_error": 0.0760247707366943,
+        "relative_completeness_error_pct": 0.02438192612966715,
+        "direct_target_share_mean_pct": 13.40464657723278,
+        "surrogate_features_share_mean_pct": 86.59535342276722
+    }
+}

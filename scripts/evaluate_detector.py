@@ -33,7 +33,14 @@ def evaluate_yolo(model_path: str | Path, config_file: str | Path, output_report
         "precision": float(val_results.box.mp),
         "recall": float(val_results.box.mr),
         "class_names": val_results.names,
+        # Per-class AP@0.5 (box.ap50 is indexed by box.ap_class_index)
         "per_class_map50": {
+            val_results.names[int(cls_idx)]: float(ap)
+            for cls_idx, ap in zip(val_results.box.ap_class_index, val_results.box.ap50)
+        },
+        # Per-class AP@0.5:0.95 (box.maps is indexed by class id). NOTE: reports generated
+        # before this fix stored these values under the mislabeled key "per_class_map50".
+        "per_class_map50_95": {
             val_results.names[idx]: float(val_results.box.maps[idx])
             for idx in range(len(val_results.names))
         } if hasattr(val_results.box, "maps") and len(val_results.box.maps) == len(val_results.names) else {}

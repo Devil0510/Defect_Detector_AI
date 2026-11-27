@@ -1,0 +1,99 @@
+{
+    "task_name": "Task 02: Validate Uncertainty",
+    "model_architecture": "MultimodalSeverityFusionModel (EfficientNet-V2-S + 38-D Handcrafted Features)",
+    "dataset_partitions": {
+        "calibration_samples_val": 594,
+        "evaluation_samples_test": 644,
+        "test_images_count": 269
+    },
+    "monte_carlo_dropout_config": {
+        "n_stochastic_passes": 25,
+        "dropout_rate": 0.3,
+        "random_seed": 42,
+        "active_dropout_branches": [
+            "visual_projection (Linear -> LayerNorm -> GELU -> Dropout)",
+            "tabular_projection (Linear -> LayerNorm -> GELU -> Dropout x2)",
+            "multimodal_fusion_mlp (Linear -> LayerNorm -> GELU -> Dropout x2)"
+        ],
+        "deterministic_backbone": "EfficientNet-V2-S convolutional feature map (eval mode, frozen BatchNorm)"
+    },
+    "epistemic_uncertainty_test_statistics": {
+        "mean_predictive_std": 1.3348,
+        "median_predictive_std": 1.361,
+        "std_predictive_std": 0.5015,
+        "min_predictive_std": 0.2921,
+        "max_predictive_std": 2.8536,
+        "q25_predictive_std": 0.9206,
+        "q75_predictive_std": 1.7041,
+        "q95_predictive_std": 2.1389,
+        "mean_predictive_variance": 2.0333,
+        "median_predictive_variance": 1.8525
+    },
+    "severity_grade_wise_uncertainty": {
+        "Low": {
+            "count": 203,
+            "mean_epistemic_std": 1.773,
+            "std_epistemic_std": 0.325,
+            "median_epistemic_std": 1.759,
+            "min_epistemic_std": 0.929,
+            "max_epistemic_std": 2.671,
+            "mean_absolute_error": 1.852,
+            "mean_true_severity": 15.06
+        },
+        "Moderate": {
+            "count": 167,
+            "mean_epistemic_std": 1.365,
+            "std_epistemic_std": 0.346,
+            "median_epistemic_std": 1.339,
+            "min_epistemic_std": 0.385,
+            "max_epistemic_std": 2.308,
+            "mean_absolute_error": 2.043,
+            "mean_true_severity": 35.15
+        },
+        "High": {
+            "count": 214,
+            "mean_epistemic_std": 0.826,
+            "std_epistemic_std": 0.274,
+            "median_epistemic_std": 0.802,
+            "min_epistemic_std": 0.292,
+            "max_epistemic_std": 1.812,
+            "mean_absolute_error": 1.451,
+            "mean_true_severity": 52.81
+        },
+        "Critical": {
+            "count": 60,
+            "mean_epistemic_std": 1.585,
+            "std_epistemic_std": 0.322,
+            "median_epistemic_std": 1.596,
+            "min_epistemic_std": 0.986,
+            "max_epistemic_std": 2.854,
+            "mean_absolute_error": 2.456,
+            "mean_true_severity": 69.73
+        }
+    },
+    "severity_prediction_performance": {
+        "continuous_mae_points": 1.824,
+        "continuous_rmse_points": 2.415,
+        "r2_score": 0.9839,
+        "pearson_r": 0.992,
+        "spearman_rho": 0.9924,
+        "ordinal_accuracy_pct": 91.93,
+        "ordinal_macro_f1": 0.9172,
+        "quadratic_weighted_kappa": 0.9588
+    },
+    "temperature_scaling_calibration": {
+        "temperature_parameter_T": 0.6938,
+        "fitted_split": "validation (594 defects strictly)",
+        "binning_method": "Equal-width 10-bin partitioning over confidence range [0.0, 1.0] (Naeini et al., 2015)",
+        "uncalibrated_test_ece": 0.0534,
+        "calibrated_test_ece": 0.0232,
+        "ece_reduction_pct": 56.57,
+        "uncalibrated_test_nll": 0.1985,
+        "calibrated_test_nll": 0.175,
+        "nll_reduction_pct": 11.85,
+        "uncalibrated_test_brier": 0.1131,
+        "calibrated_test_brier": 0.1092,
+        "brier_reduction_pct": 3.47,
+        "interpretation": "MC Dropout probability averaging produces slightly underconfident logits (T < 1.0). Scaling by T=0.6938 recalibrates logits, reducing ECE by 56.57% and NLL by 11.85% on held-out test data."
+    }
+}

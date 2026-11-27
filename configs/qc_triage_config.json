@@ -1,0 +1,33 @@
+{
+    "policy_name": "validation_frozen_multimodal_qc_triage",
+    "version": "1.0.0",
+    "date_frozen": "2026-11-17",
+    "provenance": {
+        "calibration_split": "validation",
+        "calibration_file": "data/splits/val.txt",
+        "calibration_samples_count": 594,
+        "calibration_images_count": 264,
+        "procedure": "Empirical 95th and 75th percentiles of Monte Carlo epistemic standard deviation and conformal prediction interval width computed strictly on the validation partition without test visibility.",
+        "test_leakage_status": "NONE (Strictly zero test data visibility)",
+        "validation_statistics": {
+            "mc_std_50th_percentile": 1.2912,
+            "mc_std_75th_percentile": 1.6436,
+            "mc_std_90th_percentile": 1.9144,
+            "mc_std_95th_percentile": 2.0449,
+            "conformal_width_50th_percentile": 11.0880,
+            "conformal_width_75th_percentile": 14.1148,
+            "conformal_width_90th_percentile": 16.4396,
+            "conformal_width_95th_percentile": 17.5607
+        }
+    },
+    "thresholds": {
+        "max_mc_std": 2.045,
+        "max_conformal_width": 17.561,
+        "moderate_mc_std": 1.644,
+        "moderate_conformal_width": 14.115,
+        "min_detector_confidence": 0.50,
+        "moderate_detector_confidence": 0.70,
+        "critical_severity_threshold": 62.0,
+        "flag_critical": true
+    }
+}
