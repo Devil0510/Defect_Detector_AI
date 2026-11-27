@@ -55,3 +55,10 @@ train list, imgsz 704 (800 ran out of memory on the 4 GB GPU), batch 8, 50 epoch
 mAP50-95 is lower. With only 30 test images per class these differences are within noise, so v1 stays the
 default. The weak classes are limited by data (14-16 training images for rolled_pit/crease), not by training
 settings; more labelled examples are the real fix. v2 SHA-256: `197d5a4bff2baad6475894889479316e96fa8b9289bdedeeb5db165215e8b3c5`.
+
+## Visual check (`visual_check.png`)
+Two single-class test images per GC10 class, ground truth in green, predictions (conf >= 0.25) in red.
+Observed failure modes: crease is often labelled welding_line or water_spot (and box positions drift);
+rolled_pit is confused with inclusion/silk_spot; oil_spot is sometimes called silk_spot; tiny punching holes and
+faint silk_spot can be missed; waist_folding produces duplicate overlapping boxes. Crescent gap, inclusion,
+welding line and large waist-folding regions localise well. Cherry-picked sample is not claimed: first two files per class.
