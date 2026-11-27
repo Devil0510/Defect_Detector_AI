@@ -433,18 +433,21 @@ def process_single_image(
         explanation_filename = f"{spec_id}_defect_{idx+1:03d}_diagnostic.png"
         explanation_path = out_dir / explanation_filename
 
-        DefectSeverityExplainer.create_explanation_plot(
-            image=image,
-            bbox=bbox,
-            mask=mask,
-            defect_class=f"{cls_name} ({conf*100:.1f}%)",
-            features=features,
-            severity_score=s_score,
-            severity_category=s_cat,
-            heatmap=heatmap,
-            uncertainty_info=unc_info,
-            output_path=explanation_path
-        )
+        if os.environ.get("SKIP_DIAGNOSTIC_PLOTS") == "1":
+            explanation_path = None
+        else:
+            DefectSeverityExplainer.create_explanation_plot(
+                image=image,
+                bbox=bbox,
+                mask=mask,
+                defect_class=f"{cls_name} ({conf*100:.1f}%)",
+                features=features,
+                severity_score=s_score,
+                severity_category=s_cat,
+                heatmap=heatmap,
+                uncertainty_info=unc_info,
+                output_path=explanation_path
+            )
 
         neural_mean = round(float(unc_info["mean_severity_score"]), 1) if unc_info else round(float(s_score), 1)
         neural_grade = unc_info.get("predicted_class_name", s_cat) if unc_info else s_cat
@@ -482,7 +485,7 @@ def process_single_image(
             "conformal_interval_width": conf_width,
             "qc_status": qc_stat,
             "requires_human_triage": triage_req,
-            "diagnostic_report_path": str(explanation_path.resolve())
+            "diagnostic_report_path": str(explanation_path.resolve()) if explanation_path else ""
         }
         image_results.append(res)
 
@@ -500,7 +503,7 @@ def process_single_image(
                 print(f"95% Confidence Int. : [{unc_info['ci_95_lower']:.1f}, {unc_info['ci_95_upper']:.1f}]{cal_str} (Width: {conf_width:.1f})")
                 status_icon = "⚠️" if triage_req else ("ℹ️" if qc_stat == "MODERATE_CONFIDENCE" else "✅")
                 print(f"QC / Triage Status  : {status_icon} {qc_stat}")
-            print(f"Diagnostic Report   : {explanation_path.resolve()}")
+            print(f"Diagnostic Report   : {explanation_path.resolve() if explanation_path else '(skipped)'}")
             print("="*70)
 
     return image_results

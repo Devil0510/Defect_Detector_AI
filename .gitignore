@@ -44,3 +44,4 @@ Thumbs.db
 outputs/temp_diagnostics/
 outputs/user_uploads/
 outputs/exports/
+data/interim/gc10_yolo/

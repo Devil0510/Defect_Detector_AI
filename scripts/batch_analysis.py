@@ -545,8 +545,11 @@ def main():
     parser.add_argument("--conf_threshold", type=float, default=0.20, help="YOLO detection confidence threshold")
     parser.add_argument("-r", "--recursive", action="store_true", help="Recursively search subdirectories for images")
     parser.add_argument("-y", "--yes", action="store_true", help="Skip confirmation prompt in CLI mode")
+    parser.add_argument("--no_plots", action="store_true", help="Skip per-defect diagnostic PNGs (saves disk; numeric outputs unchanged)")
 
     args = parser.parse_args()
+    if args.no_plots:
+        os.environ["SKIP_DIAGNOSTIC_PLOTS"] = "1"
 
     # Determine execution mode
     if args.input_dir is None or args.output_dir is None:

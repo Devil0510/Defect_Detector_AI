@@ -1,0 +1,129 @@
+{
+  "dataset": "GC10-DET (Hugging Face mirror lzhzj/gc10-det, CC BY 4.0)",
+  "images_evaluated": 300,
+  "selection": "30 images per GC10 class, single-class images, seed 42",
+  "overall": {
+    "images": 300.0,
+    "image_detection_rate_pct": 92.0,
+    "box_recall_iou30_pct": 68.77,
+    "box_recall_iou50_pct": 63.68,
+    "box_precision_iou30_pct": 65.89,
+    "preds_per_image": 1.44,
+    "mean_severity": 55.44,
+    "triage_rate_pct_of_detected": 70.65
+  },
+  "overlapping_class_agreement": {
+    "inclusion": {
+      "images": 30,
+      "neu_class": "inclusion",
+      "mapped_class_predicted_pct": 73.33
+    },
+    "rolled_pit": {
+      "images": 30,
+      "neu_class": "pitted_surface",
+      "mapped_class_predicted_pct": 0.0
+    }
+  },
+  "per_class": {
+    "crease": {
+      "images": 30.0,
+      "image_detection_rate_pct": 86.67,
+      "box_recall_iou30_pct": 42.86,
+      "box_recall_iou50_pct": 38.1,
+      "box_precision_iou30_pct": 47.37,
+      "preds_per_image": 1.27,
+      "mean_severity": 59.27,
+      "triage_rate_pct_of_detected": 100.0
+    },
+    "crescent_gap": {
+      "images": 30.0,
+      "image_detection_rate_pct": 100.0,
+      "box_recall_iou30_pct": 100.0,
+      "box_recall_iou50_pct": 100.0,
+      "box_precision_iou30_pct": 79.49,
+      "preds_per_image": 1.3,
+      "mean_severity": 62.95,
+      "triage_rate_pct_of_detected": 66.67
+    },
+    "inclusion": {
+      "images": 30.0,
+      "image_detection_rate_pct": 80.0,
+      "box_recall_iou30_pct": 52.0,
+      "box_recall_iou50_pct": 42.0,
+      "box_precision_iou30_pct": 74.29,
+      "preds_per_image": 1.17,
+      "mean_severity": 41.54,
+      "triage_rate_pct_of_detected": 95.83
+    },
+    "oil_spot": {
+      "images": 30.0,
+      "image_detection_rate_pct": 96.67,
+      "box_recall_iou30_pct": 75.0,
+      "box_recall_iou50_pct": 72.06,
+      "box_precision_iou30_pct": 67.11,
+      "preds_per_image": 2.53,
+      "mean_severity": 51.43,
+      "triage_rate_pct_of_detected": 72.41
+    },
+    "punching_hole": {
+      "images": 30.0,
+      "image_detection_rate_pct": 100.0,
+      "box_recall_iou30_pct": 100.0,
+      "box_recall_iou50_pct": 100.0,
+      "box_precision_iou30_pct": 66.67,
+      "preds_per_image": 1.5,
+      "mean_severity": 48.34,
+      "triage_rate_pct_of_detected": 46.67
+    },
+    "rolled_pit": {
+      "images": 30.0,
+      "image_detection_rate_pct": 80.0,
+      "box_recall_iou30_pct": 29.03,
+      "box_recall_iou50_pct": 20.97,
+      "box_precision_iou30_pct": 33.33,
+      "preds_per_image": 1.8,
+      "mean_severity": 55.7,
+      "triage_rate_pct_of_detected": 100.0
+    },
+    "silk_spot": {
+      "images": 30.0,
+      "image_detection_rate_pct": 90.0,
+      "box_recall_iou30_pct": 77.78,
+      "box_recall_iou50_pct": 66.67,
+      "box_precision_iou30_pct": 84.85,
+      "preds_per_image": 1.1,
+      "mean_severity": 56.47,
+      "triage_rate_pct_of_detected": 59.26
+    },
+    "waist_folding": {
+      "images": 30.0,
+      "image_detection_rate_pct": 96.67,
+      "box_recall_iou30_pct": 90.0,
+      "box_recall_iou50_pct": 86.67,
+      "box_precision_iou30_pct": 87.1,
+      "preds_per_image": 1.03,
+      "mean_severity": 59.5,
+      "triage_rate_pct_of_detected": 65.52
+    },
+    "water_spot": {
+      "images": 30.0,
+      "image_detection_rate_pct": 93.33,
+      "box_recall_iou30_pct": 78.79,
+      "box_recall_iou50_pct": 75.76,
+      "box_precision_iou30_pct": 76.47,
+      "preds_per_image": 1.13,
+      "mean_severity": 56.55,
+      "triage_rate_pct_of_detected": 39.29
+    },
+    "welding_line": {
+      "images": 30.0,
+      "image_detection_rate_pct": 96.67,
+      "box_recall_iou30_pct": 93.55,
+      "box_recall_iou50_pct": 90.32,
+      "box_precision_iou30_pct": 63.04,
+      "preds_per_image": 1.53,
+      "mean_severity": 60.78,
+      "triage_rate_pct_of_detected": 72.41
+    }
+  }
+}
