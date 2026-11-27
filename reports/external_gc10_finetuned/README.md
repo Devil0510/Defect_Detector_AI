@@ -35,3 +35,23 @@ Reproduce:
 python3 scripts/batch_analysis.py -i data/raw/GC10-DET/images -o outputs/gc10_external_test_finetuned -y --no_plots --detector_weights models/detector_yolo_gc10.pt
 python3 scripts/evaluate_external_gc10.py --predictions outputs/gc10_external_test_finetuned/MASTER_SUMMARY.csv --output reports/external_gc10_finetuned
 ```
+
+## Experiment: v2 (rare-class oversampling, not adopted)
+Same 300 held-out test images. v2 = rolled_pit/crease images repeated 5x, waist_folding/inclusion 2x in the
+train list, imgsz 704 (800 ran out of memory on the 4 GB GPU), batch 8, 50 epochs
+(`configs/gc10_yolo_dataset_v2.yaml`, `reports/external_gc10_v2/finetuned_detection_metrics.json`).
+
+| Test metric | v1 (default) | v2 |
+| :--- | ---: | ---: |
+| mAP@0.5 | 0.647 | 0.646 |
+| mAP@0.5:0.95 | 0.339 | 0.319 |
+| Precision / Recall | 0.616 / 0.631 | 0.649 / 0.657 |
+| AP50 rolled_pit | 0.221 | 0.240 |
+| AP50 crease | 0.328 | 0.373 |
+| AP50 inclusion | 0.390 | 0.351 |
+| AP50 waist_folding | 0.851 | 0.799 |
+
+**Conclusion:** no clear win. Rare-class AP moved by a few points either way, overall mAP50 is flat and
+mAP50-95 is lower. With only 30 test images per class these differences are within noise, so v1 stays the
+default. The weak classes are limited by data (14-16 training images for rolled_pit/crease), not by training
+settings; more labelled examples are the real fix. v2 SHA-256: `197d5a4bff2baad6475894889479316e96fa8b9289bdedeeb5db165215e8b3c5`.
