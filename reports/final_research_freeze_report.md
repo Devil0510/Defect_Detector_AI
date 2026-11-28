@@ -165,6 +165,31 @@ python scripts/evaluate_explainability.py
 
 ---
 
+## 5b. Addendum: External Validation on GC10-DET (post-freeze, not in the sealed manifest)
+
+300 held-out GC10-DET images (30 per class, single-class), same scoring script for both detectors
+(class-agnostic box matching). Details: `reports/external_gc10/README.md`, `reports/external_gc10_finetuned/README.md`.
+
+| Metric | Frozen NEU-DET detector | GC10 fine-tuned detector |
+| :--- | ---: | ---: |
+| Images with >=1 detection | 48.3% | 92.0% |
+| GT box recall @ IoU 0.5 | 8.7% | 63.7% |
+| Predicted-box precision @ IoU 0.3 | 21.0% | 65.9% |
+| Total defects detected (batch run) | 252 | 431 |
+| Specimens flagged for human triage | 132 / 300 | 195 / 300 |
+| Fine-tuned native mAP@0.5 / 0.5:0.95 | n/a | 0.647 / 0.339 |
+
+- The extra detections from the fine-tuned model are largely real (precision rose from 21% to 66%), so the
+  higher count is not just noise. Specimen-level triage rose (44% -> 65%) because more defects are found;
+  per-detection triage fell (91% -> 71%).
+- Weakest classes after fine-tuning: rolled_pit (AP50 0.22), crease (0.33), inclusion (0.39); limited by
+  training data (14-16 images for rolled_pit/crease). A v2 oversampling run did not improve on v1 and was not adopted.
+- Severity, conformal and triage models were not retrained on GC10; severity is saturated on 2048x1000 images
+  (needs scale normalisation) and is descriptive only.
+- `models/detector_yolo_gc10.pt` is an addendum artifact; `configs/final_manifest.json` was not regenerated.
+
+---
+
 ## 6. Certification
 
 The research freeze is officially certified complete. All 52 assets listed in [`configs/final_manifest.json`](file:///home/vaseem/PROJECT_DL/configs/final_manifest.json) are sealed. The codebase is fully prepared for Stage 3 (End-to-End System Integration).
