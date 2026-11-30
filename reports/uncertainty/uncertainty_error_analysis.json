@@ -1,0 +1,75 @@
+{
+    "correlation_epistemic_std_vs_absolute_error": {
+        "pearson_r": 0.1823,
+        "pearson_p_value": 3.2104e-06,
+        "spearman_rho": 0.1805,
+        "spearman_p_value": 4.0222e-06,
+        "statistically_significant": true,
+        "interpretation": "Positive correlation confirms that samples with higher epistemic uncertainty exhibit systematically larger prediction errors. The relationship is statistically significant (p < 1e-5)."
+    },
+    "uncertainty_quartile_error_stratification": {
+        "Q1_Low (\u03c3 <= 0.921)": {
+            "sample_count": 161,
+            "mean_epistemic_std": 0.683,
+            "mae_severity_points": 1.335,
+            "rmse_severity_points": 1.763,
+            "median_abs_error": 1.11,
+            "max_abs_error": 6.766,
+            "fraction_errors_gt_3pts": 9.32,
+            "fraction_errors_gt_5pts": 0.62
+        },
+        "Q2_Medium_Low (0.921 < \u03c3 <= 1.361)": {
+            "sample_count": 161,
+            "mean_epistemic_std": 1.148,
+            "mae_severity_points": 1.832,
+            "rmse_severity_points": 2.319,
+            "median_abs_error": 1.414,
+            "max_abs_error": 6.878,
+            "fraction_errors_gt_3pts": 16.77,
+            "fraction_errors_gt_5pts": 3.11
+        },
+        "Q3_Medium_High (1.361 < \u03c3 <= 1.704)": {
+            "sample_count": 161,
+            "mean_epistemic_std": 1.539,
+            "mae_severity_points": 1.959,
+            "rmse_severity_points": 2.567,
+            "median_abs_error": 1.617,
+            "max_abs_error": 9.544,
+            "fraction_errors_gt_3pts": 20.5,
+            "fraction_errors_gt_5pts": 6.83
+        },
+        "Q4_High (\u03c3 > 1.704)": {
+            "sample_count": 161,
+            "mean_epistemic_std": 1.969,
+            "mae_severity_points": 2.173,
+            "rmse_severity_points": 2.873,
+            "median_abs_error": 1.906,
+            "max_abs_error": 11.413,
+            "fraction_errors_gt_3pts": 26.09,
+            "fraction_errors_gt_5pts": 7.45
+        }
+    },
+    "monotonic_error_progression": {
+        "q1_mae": 1.335,
+        "q4_mae": 2.173,
+        "mae_increase_q1_to_q4_pct": 62.81,
+        "relative_risk_error_gt_3pts": 2.8,
+        "relative_risk_error_gt_5pts": 12.0
+    },
+    "hypothesis_testing": {
+        "kruskal_wallis_h_test": {
+            "statistic": 23.2008,
+            "p_value": 3.6672e-05,
+            "conclusion": "Rejects null hypothesis of identical error distributions across uncertainty tiers (p < 0.001)."
+        },
+        "mann_whitney_u_test_q1_vs_q4": {
+            "statistic": 9262.0,
+            "p_value": 4.7729e-06,
+            "conclusion": "High-uncertainty defects (Q4) have stochastically significantly larger errors than low-uncertainty defects (Q1)."
+        }
+    },
+    "scientific_limitations": {
+        "aleatoric_noise_omission": "Epistemic uncertainty reflects network parameter variance, not total error. Aleatoric uncertainty (stochastic variation in surface illumination, sensor noise, defect boundary fuzziness) accounts for unexplained error variance, explaining why correlation is moderate (~0.18) rather than 1.0.",
+        "operational_utility": "Despite moderate linear correlation, ranking by epistemic uncertainty successfully flags specimens with nearly 3x higher probability of errors exceeding 3 points and 12x higher probability of errors exceeding 5 points."
+    }
+}

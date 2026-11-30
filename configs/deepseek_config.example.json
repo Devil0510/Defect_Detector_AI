@@ -1,0 +1,10 @@
+{
+  "api_endpoint": "https://api.deepseek.com/chat/completions",
+  "model_name": "deepseek-chat",
+  "temperature": 0.2,
+  "max_tokens": 1024,
+  "timeout_seconds": 30.0,
+  "max_retries": 3,
+  "backoff_factor": 1.5,
+  "notes": "API key must be provided via DEEPSEEK_API_KEY environment variable. Never commit or hardcode credentials."
+}

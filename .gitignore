@@ -39,3 +39,13 @@ dist/
 .DS_Store
 Thumbs.db
 
+
+# Runtime scratch output (GUI uploads, temp diagnostics, ad-hoc exports)
+outputs/temp_diagnostics/
+outputs/user_uploads/
+outputs/exports/
+data/interim/gc10_yolo/
+
+# Usage-guide folders (HOW_TO_USE.md): incoming image batches and their results
+data/inbox/
+outputs/batches/

@@ -6,6 +6,71 @@ from pathlib import Path
 from typing import Dict, Any, Tuple, Optional, List
 from scipy.optimize import minimize
 
+# Path to centralized validation-derived QC configuration
+FROZEN_QC_CONFIG_PATH = Path(__file__).resolve().parent.parent.parent / "configs/qc_triage_config.json"
+
+# Validation-derived 95th and 75th percentile frozen thresholds (strictly zero test leakage)
+DEFAULT_MAX_MC_STD = 2.045
+DEFAULT_MAX_CONFORMAL_WIDTH = 17.561
+DEFAULT_MODERATE_MC_STD = 1.644
+DEFAULT_MODERATE_CONFORMAL_WIDTH = 14.115
+DEFAULT_CRITICAL_SEVERITY_THRESHOLD = 62.0
+
+
+def load_frozen_qc_config(config_path: Optional[str | Path] = None) -> Dict[str, Any]:
+    """
+    Loads frozen QC triage thresholds calibrated strictly on validation data.
+    Falls back to frozen validation constants if config file is absent.
+    Top-level dictionary mirrors 'thresholds' keys for direct lookup.
+    """
+    p = Path(config_path) if config_path else FROZEN_QC_CONFIG_PATH
+    data: Dict[str, Any] = {}
+    if p.exists():
+        with open(p, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    else:
+        data = {
+            "policy_name": "validation_frozen_multimodal_qc_triage",
+            "thresholds": {
+                "max_mc_std": DEFAULT_MAX_MC_STD,
+                "max_conformal_width": DEFAULT_MAX_CONFORMAL_WIDTH,
+                "moderate_mc_std": DEFAULT_MODERATE_MC_STD,
+                "moderate_conformal_width": DEFAULT_MODERATE_CONFORMAL_WIDTH,
+                "min_detector_confidence": 0.50,
+                "moderate_detector_confidence": 0.70,
+                "critical_severity_threshold": DEFAULT_CRITICAL_SEVERITY_THRESHOLD,
+                "flag_critical": True
+            }
+        }
+    # Mirror nested threshold keys at top level for seamless dictionary access
+    th = data.get("thresholds", {})
+    for k, v in th.items():
+        if k not in data:
+            data[k] = v
+    return data
+
+def get_triage_category(reasons: List[str]) -> str:
+    """
+    Categorizes the triage signal to distinguish high physical severity from high epistemic uncertainty:
+    - 'HIGH_SEVERITY': Triggered solely by critical defect severity.
+    - 'HIGH_UNCERTAINTY': Triggered by model uncertainty (MC std, conformal width, detector conf).
+    - 'BOTH': Triggered by both critical severity and high uncertainty.
+    - 'NOMINAL': No human review required.
+    """
+    has_severity = any("Critical severity" in r for r in reasons)
+    has_uncertainty = any(
+        ("High epistemic" in r) or ("Wide conformal" in r) or ("Low detector" in r) or ("High predictive entropy" in r)
+        for r in reasons
+    )
+    if has_severity and has_uncertainty:
+        return "BOTH"
+    elif has_severity:
+        return "HIGH_SEVERITY"
+    elif has_uncertainty:
+        return "HIGH_UNCERTAINTY"
+    return "NOMINAL"
+
+
 def evaluate_qc_triage(
     detector_confidence: float,
     mc_dropout_std: float,
@@ -15,13 +80,17 @@ def evaluate_qc_triage(
     max_conformal_width: float = 30.0,
     moderate_detector_confidence: float = 0.70,
     moderate_mc_std: float = 5.0,
-    moderate_conformal_width: float = 20.0
+    moderate_conformal_width: float = 20.0,
+    predicted_severity: Optional[float] = None,
+    critical_severity_threshold: float = 62.0,
+    flag_critical: bool = False
 ) -> Tuple[str, bool, List[str]]:
     """
     Evaluates multi-factor Quality Control (QC) triage status based on multiple uncertainty signals:
     1. Object detector confidence
     2. Epistemic uncertainty (MC Dropout predictive standard deviation)
     3. Conformal prediction interval width (upper - lower bound)
+    4. Critical severity threshold override (optional, flags S >= 62.0 for human verification)
 
     Returns:
         qc_status: "HIGH_CONFIDENCE", "MODERATE_CONFIDENCE", or "HUMAN_REVIEW_REQUIRED"
@@ -29,6 +98,9 @@ def evaluate_qc_triage(
         triage_reasons: List of reasons triggering human inspection
     """
     reasons = []
+
+    if flag_critical and predicted_severity is not None and predicted_severity >= critical_severity_threshold:
+        reasons.append(f"Critical severity defect detected (S = {predicted_severity:.1f} >= {critical_severity_threshold:.1f} pts)")
 
     if detector_confidence < min_detector_confidence:
         reasons.append(f"Low detector confidence ({detector_confidence * 100:.1f}% < {min_detector_confidence * 100:.0f}%)")
@@ -128,6 +200,34 @@ class ConformalPredictionCalibrator:
             return float(lower), float(upper)
         return lower, upper
 
+    def evaluate_coverage(
+        self,
+        y_true: np.ndarray,
+        y_pred_mean: np.ndarray,
+        y_pred_std: Optional[np.ndarray] = None
+    ) -> Dict[str, Any]:
+        """
+        Evaluates empirical coverage and prediction interval statistics on a test set.
+        """
+        lowers, uppers = self.predict_interval(y_pred_mean, y_pred_std)
+        y_true = np.asarray(y_true, dtype=np.float64)
+        lowers = np.asarray(lowers, dtype=np.float64)
+        uppers = np.asarray(uppers, dtype=np.float64)
+        covered = (y_true >= lowers) & (y_true <= uppers)
+        widths = uppers - lowers
+        return {
+            "target_coverage": float(self.target_coverage),
+            "empirical_coverage": float(np.mean(covered)),
+            "coverage_percentage": round(float(np.mean(covered) * 100.0), 2),
+            "mean_interval_width": round(float(np.mean(widths)), 3),
+            "median_interval_width": round(float(np.median(widths)), 3),
+            "min_interval_width": round(float(np.min(widths)), 3),
+            "max_interval_width": round(float(np.max(widths)), 3),
+            "std_interval_width": round(float(np.std(widths)), 3),
+            "n_samples": int(len(y_true)),
+            "n_covered": int(np.sum(covered))
+        }
+
     def save(self, path: str | Path) -> None:
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -194,6 +294,29 @@ class TemperatureScaler:
         probs = exp_l / np.sum(exp_l, axis=-1, keepdims=True)
         return probs
 
+    @staticmethod
+    def compute_ece(probs: np.ndarray, labels: np.ndarray, n_bins: int = 10) -> float:
+        """
+        Computes Expected Calibration Error (ECE) across confidence bins.
+        """
+        probs = np.asarray(probs, dtype=np.float64)
+        labels = np.asarray(labels, dtype=np.int64)
+        confidences = np.max(probs, axis=-1)
+        predictions = np.argmax(probs, axis=-1)
+        accuracies = (predictions == labels)
+        bin_boundaries = np.linspace(0.0, 1.0, n_bins + 1)
+        ece = 0.0
+        for i in range(n_bins):
+            bin_lower = bin_boundaries[i]
+            bin_upper = bin_boundaries[i + 1]
+            in_bin = (confidences > bin_lower) & (confidences <= bin_upper)
+            prop_in_bin = np.mean(in_bin)
+            if prop_in_bin > 0:
+                accuracy_in_bin = np.mean(accuracies[in_bin])
+                avg_confidence_in_bin = np.mean(confidences[in_bin])
+                ece += np.abs(avg_confidence_in_bin - accuracy_in_bin) * prop_in_bin
+        return float(ece)
+
     def save(self, path: str | Path) -> None:
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -224,28 +347,44 @@ class MonteCarloUncertaintyEstimator:
         self,
         model: torch.nn.Module,
         n_samples: int = 25,
-        uncertainty_threshold: float = 8.0,
+        uncertainty_threshold: Optional[float] = None,
         conformal_calibrator: Optional[ConformalPredictionCalibrator] = None,
         temperature_scaler: Optional[TemperatureScaler] = None,
-        min_det_conf: float = 0.50,
-        max_conformal_width: float = 30.0
+        min_det_conf: Optional[float] = None,
+        max_conformal_width: Optional[float] = None,
+        critical_threshold: Optional[float] = None,
+        flag_critical: Optional[bool] = None,
+        moderate_mc_std: Optional[float] = None,
+        moderate_conformal_width: Optional[float] = None,
+        qc_config_path: Optional[str | Path] = None
     ):
+        cfg = load_frozen_qc_config(qc_config_path)
+        th = cfg.get("thresholds", {})
+
         self.model = model
         self.n_samples = n_samples
-        self.uncertainty_threshold = uncertainty_threshold
+        self.uncertainty_threshold = float(uncertainty_threshold if uncertainty_threshold is not None else th.get("max_mc_std", DEFAULT_MAX_MC_STD))
+        self.max_mc_std = self.uncertainty_threshold
+        self.max_conformal_width = float(max_conformal_width if max_conformal_width is not None else th.get("max_conformal_width", DEFAULT_MAX_CONFORMAL_WIDTH))
+        self.moderate_mc_std = float(moderate_mc_std if moderate_mc_std is not None else th.get("moderate_mc_std", DEFAULT_MODERATE_MC_STD))
+        self.moderate_conformal_width = float(moderate_conformal_width if moderate_conformal_width is not None else th.get("moderate_conformal_width", DEFAULT_MODERATE_CONFORMAL_WIDTH))
+        self.min_det_conf = float(min_det_conf if min_det_conf is not None else th.get("min_detector_confidence", 0.50))
+        self.critical_threshold = float(critical_threshold if critical_threshold is not None else th.get("critical_severity_threshold", DEFAULT_CRITICAL_SEVERITY_THRESHOLD))
+        self.critical_severity_threshold = self.critical_threshold
+        self.flag_critical = bool(flag_critical if flag_critical is not None else th.get("flag_critical", True))
         self.conformal_calibrator = conformal_calibrator
         self.temperature_scaler = temperature_scaler
-        self.min_det_conf = min_det_conf
-        self.max_conformal_width = max_conformal_width
 
     @torch.no_grad()
     def estimate_uncertainty(
         self,
         x: torch.Tensor,
-        detector_confidence: float = 1.0
+        detector_confidence: float = 1.0,
+        tabular_features: Optional[torch.Tensor] = None
     ) -> Dict[str, Any]:
         """
         Performs N stochastic forward passes on a single input tensor x (shape: [1, C, H, W]).
+        Supports optional tabular_features for multimodal fusion models.
         """
         self.model.eval()
 
@@ -253,7 +392,10 @@ class MonteCarloUncertaintyEstimator:
         logits_list = []
 
         for _ in range(self.n_samples):
-            score, logits = self.model(x, enable_mc_dropout=True)
+            if tabular_features is not None:
+                score, logits = self.model(x, tabular_features, mode="fused", enable_mc_dropout=True)
+            else:
+                score, logits = self.model(x, enable_mc_dropout=True)
             scores_list.append(score.cpu().numpy().flatten())
             logits_list.append(logits.cpu().numpy())
 
@@ -301,7 +443,12 @@ class MonteCarloUncertaintyEstimator:
             conformal_interval_width=conformal_width,
             min_detector_confidence=self.min_det_conf,
             max_mc_std=self.uncertainty_threshold,
-            max_conformal_width=self.max_conformal_width
+            max_conformal_width=self.max_conformal_width,
+            moderate_mc_std=self.moderate_mc_std,
+            moderate_conformal_width=self.moderate_conformal_width,
+            predicted_severity=mean_score,
+            critical_severity_threshold=self.critical_threshold,
+            flag_critical=self.flag_critical
         )
 
         return {
@@ -319,22 +466,32 @@ class MonteCarloUncertaintyEstimator:
             "class_probabilities": probs.tolist(),
             "predictive_entropy": entropy,
             "qc_status": qc_status,
+            "triage_status": qc_status,
             "requires_human_triage": requires_triage,
             "triage_reasons": triage_reasons,
+            "triage_category": get_triage_category(triage_reasons),
             "all_mc_scores": scores_arr[:, 0].tolist()
         }
 
     @torch.no_grad()
-    def estimate_uncertainty_batch(self, x_batch: torch.Tensor) -> Dict[str, Any]:
+    def estimate_uncertainty_batch(
+        self,
+        x_batch: torch.Tensor,
+        tabular_features: Optional[torch.Tensor] = None
+    ) -> Dict[str, Any]:
         """
         Performs N stochastic forward passes on a batch of tensors x_batch (shape: [B, C, H, W]).
+        Supports optional tabular_features for multimodal fusion models.
         """
         self.model.eval()
         scores_list = []
         logits_list = []
 
         for _ in range(self.n_samples):
-            score, logits = self.model(x_batch, enable_mc_dropout=True)
+            if tabular_features is not None:
+                score, logits = self.model(x_batch, tabular_features, mode="fused", enable_mc_dropout=True)
+            else:
+                score, logits = self.model(x_batch, enable_mc_dropout=True)
             scores_list.append(score.cpu().numpy())
             logits_list.append(logits.cpu().numpy())
 
@@ -372,6 +529,8 @@ class MonteCarloUncertaintyEstimator:
             (conf_widths > self.max_conformal_width) |
             (entropy > 1.1)
         )
+        if self.flag_critical:
+            triage_flags = triage_flags | (mean_scores >= self.critical_threshold)
 
         return {
             "mean_severity_scores": mean_scores,

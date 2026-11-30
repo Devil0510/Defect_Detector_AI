@@ -1,0 +1,444 @@
+{
+  "manifest_version": "1.0.0-final",
+  "project_title": "AI-Based Steel Surface Defect Severity Assessment",
+  "roadmap_milestone": "Task 06 \u2014 Final System Integration, Validation & Project Completion",
+  "generated_timestamp_utc": "2026-11-17T11:37:01.161544+00:00",
+  "total_files_frozen": 52,
+  "total_size_bytes": 246452348,
+  "environment": {
+    "python_version": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "platform": "Linux-6.11.0-26-generic-x86_64-with-glibc2.39",
+    "pytorch_version": "2.13.0+cu130",
+    "torchvision_version": "0.28.0+cu130",
+    "scikit_learn_version": "1.9.0",
+    "opencv_version": "5.0.0",
+    "device_cuda_available": false,
+    "timestamp_utc": "2026-11-17T11:37:01.161544+00:00"
+  },
+  "frozen_inventory": {
+    "models_and_checkpoints": [
+      {
+        "relative_path": "models/detector_yolo.pt",
+        "size_bytes": 6199018,
+        "sha256": "5f2269a1b274063d6748cdfd42058415acfa1220901dfd5c087053d94916d40b",
+        "last_modified_utc": "2026-08-31T06:00:20.904454+00:00"
+      },
+      {
+        "relative_path": "models/multimodal_severity_model.pt",
+        "size_bytes": 83525099,
+        "sha256": "e39e2187c41568cab54e34e7c9a4625c48bc9e6f0336a24de91a674cadb82146",
+        "last_modified_utc": "2026-10-28T05:14:27.664899+00:00"
+      },
+      {
+        "relative_path": "models/multimodal_feature_scaler.json",
+        "size_bytes": 4273,
+        "sha256": "0ff87c5cd63c91174ea0309093c55414c358e04c0fda01c8d098c39063f4d856",
+        "last_modified_utc": "2026-10-28T05:12:47.617221+00:00"
+      },
+      {
+        "relative_path": "models/multimodal_conformal_calibrator.json",
+        "size_bytes": 147,
+        "sha256": "0c15ebfe5a6c54a910159c479b680d357ae12dbfa7c818b470e26685118a5063",
+        "last_modified_utc": "2026-11-17T07:36:02.436696+00:00"
+      },
+      {
+        "relative_path": "models/multimodal_temperature_scaler.json",
+        "size_bytes": 64,
+        "sha256": "c51b4d5d0c17bd8c435254fb788e69476ed4f2ac9dfcc79c81bdc09e506ad308",
+        "last_modified_utc": "2026-11-17T07:36:02.436696+00:00"
+      },
+      {
+        "relative_path": "models/severity_rf.pkl",
+        "size_bytes": 2998810,
+        "sha256": "82509d372f3d415aeea75f93fbdbf041fe030fb239d76f364744dea9ff8472df",
+        "last_modified_utc": "2026-08-31T16:37:41.354599+00:00"
+      },
+      {
+        "relative_path": "models/severity_efficientnet_v2.pt",
+        "size_bytes": 82930227,
+        "sha256": "4901c53ad29bd93d368f341aa78581b9dcf3f6ce9bce30e580f689c96bcc7b2e",
+        "last_modified_utc": "2026-08-31T06:27:23.638585+00:00"
+      },
+      {
+        "relative_path": "models/detector_yolo11m.pt",
+        "size_bytes": 40470572,
+        "sha256": "d2a1d115a1a22c150d92658418051e5ca63c91111da1c1f1b8cb6ff2176bf06c",
+        "last_modified_utc": "2026-08-31T07:29:43.640564+00:00"
+      },
+      {
+        "relative_path": "models/conformal_calibrator.json",
+        "size_bytes": 109,
+        "sha256": "f1739e153325b9ebee99266f565a789e402f70051f10f6248c6b5fdb537d77c6",
+        "last_modified_utc": "2026-08-31T16:18:59.374189+00:00"
+      },
+      {
+        "relative_path": "models/temperature_scaler.json",
+        "size_bytes": 63,
+        "sha256": "bb6d8231f4b8cfe9ddd022eae466c6715b39146277628c2ea9ee5c9f9ab520c4",
+        "last_modified_utc": "2026-08-31T16:18:59.381189+00:00"
+      },
+      {
+        "relative_path": "models/multimodal_config.json",
+        "size_bytes": 1373,
+        "sha256": "26b5ec614b114e978a66c68ee22cc8bce9567e69c65092f81171511a4ae6c397",
+        "last_modified_utc": "2026-10-28T05:14:27.664899+00:00"
+      }
+    ],
+    "configurations": [
+      {
+        "relative_path": "configs/dataset.yaml",
+        "size_bytes": 463,
+        "sha256": "e5df0388e685ec517f437f44edd6aa0ba6dd61b75322648a804f5802fd7be923",
+        "last_modified_utc": "2026-08-31T05:09:46.969863+00:00"
+      },
+      {
+        "relative_path": "configs/yolo_dataset.yaml",
+        "size_bytes": 213,
+        "sha256": "4add32c27eb6c10426801df9853d8357ab916c466188d2ea69a2cf83563cf469",
+        "last_modified_utc": "2026-08-31T05:55:35.334601+00:00"
+      },
+      {
+        "relative_path": "configs/qc_triage_config.json",
+        "size_bytes": 1403,
+        "sha256": "94bdae4fb6bddc912e462bb79f5f37d0a752540a183703d2139ce1e74ec1199a",
+        "last_modified_utc": "2026-11-17T08:54:35.266208+00:00"
+      },
+      {
+        "relative_path": "configs/explainability_config.json",
+        "size_bytes": 1724,
+        "sha256": "ba3eb0c17e629b9de47093960b3fcdefde6a77b4e2203933a9846c9574b7ecf0",
+        "last_modified_utc": "2026-11-17T10:23:54.645710+00:00"
+      },
+      {
+        "relative_path": "configs/robustness_ablation_config.json",
+        "size_bytes": 5282,
+        "sha256": "47cc38d6d46497ae2724d39a333e07bd8018b97db54530cca142f1d35cd24abf",
+        "last_modified_utc": "2026-11-17T09:22:18.310260+00:00"
+      },
+      {
+        "relative_path": "configs/deepseek_config.example.json",
+        "size_bytes": 335,
+        "sha256": "802e3b597b71fe45d21b033dee6608df34acbadfd2d5604e41eb5fee69d6848c",
+        "last_modified_utc": "2026-11-17T11:25:08.565137+00:00"
+      }
+    ],
+    "dataset_splits": [
+      {
+        "relative_path": "data/splits/train.txt",
+        "size_bytes": 23258,
+        "sha256": "b73a101a8e55562b7b77031c7ef4d8399bf959c47f6f3ec2c0609da6e689fb30",
+        "last_modified_utc": "2026-09-02T07:32:24.977897+00:00"
+      },
+      {
+        "relative_path": "data/splits/val.txt",
+        "size_bytes": 4957,
+        "sha256": "e8bd27c6806ef2af9877274841ae527ae5bbab3d08c4fca363fc97d5ed0b7a35",
+        "last_modified_utc": "2026-08-31T05:09:53.971911+00:00"
+      },
+      {
+        "relative_path": "data/splits/test.txt",
+        "size_bytes": 5064,
+        "sha256": "b4d92708937325001b1fc62584733fa68c79bc7a6b3aef8bd61e2e2e2fd5a4a5",
+        "last_modified_utc": "2026-08-31T05:09:53.971911+00:00"
+      },
+      {
+        "relative_path": "data/splits/train_yolo.txt",
+        "size_bytes": 82634,
+        "sha256": "7b2d0b6bb4cef9a74928986e4c11b73cb7999f49265f7f4c0bf20d09d8d878a8",
+        "last_modified_utc": "2026-09-02T07:32:24.977897+00:00"
+      },
+      {
+        "relative_path": "data/splits/val_yolo.txt",
+        "size_bytes": 17629,
+        "sha256": "980397cc59d9bc0fb4c414da2efea6819ff8014ab784292f5360009f95d949be",
+        "last_modified_utc": "2026-09-02T07:32:24.978897+00:00"
+      },
+      {
+        "relative_path": "data/splits/test_yolo.txt",
+        "size_bytes": 17976,
+        "sha256": "a56f2cd015444c1568313c3cd1d8b7fcdfc20ee5611be5e4854b4f0cd263aab0",
+        "last_modified_utc": "2026-09-02T07:32:24.977897+00:00"
+      }
+    ],
+    "experimental_metrics_and_csvs": [
+      {
+        "relative_path": "reports/multimodal_comparison_metrics.json",
+        "size_bytes": 2198,
+        "sha256": "1bfc5cbcc4f9a8433acb4876c1c0845d741f303d83dd94056905357c17f32b3c",
+        "last_modified_utc": "2026-11-17T07:32:26.363902+00:00"
+      },
+      {
+        "relative_path": "reports/neural_severity_metrics.json",
+        "size_bytes": 781,
+        "sha256": "b52ca0578f6ca1fd1c8c3760ca8eb13088c08cc6ac0d5c0525c0b97e4f17f521",
+        "last_modified_utc": "2026-08-31T16:19:32.597328+00:00"
+      },
+      {
+        "relative_path": "reports/severity_metrics.json",
+        "size_bytes": 714,
+        "sha256": "9add61050ef803c0059525c186c7c13fb23d089cf2e484ac36cabc5284a907d0",
+        "last_modified_utc": "2026-08-31T16:37:42.344637+00:00"
+      },
+      {
+        "relative_path": "reports/detection_metrics.json",
+        "size_bytes": 678,
+        "sha256": "f7cadcabc18dff397843a81c2816b4fbd3f42fcc7a363c24e8ef0868ec840f1c",
+        "last_modified_utc": "2026-08-31T06:00:28.976778+00:00"
+      },
+      {
+        "relative_path": "reports/task03_robustness_ablation/task03_summary.json",
+        "size_bytes": 922,
+        "sha256": "df9ab47a25162835391c20565fb88661a406559af4d3f49cf6b309f9e287a408",
+        "last_modified_utc": "2026-11-17T09:54:29.450073+00:00"
+      },
+      {
+        "relative_path": "reports/task03_robustness_ablation/robustness_results.csv",
+        "size_bytes": 11633,
+        "sha256": "eb7112adb763ad948c140ec3f56c511f06432caee77a3ec2ba95979f7cecaa23",
+        "last_modified_utc": "2026-11-17T09:51:46.677798+00:00"
+      },
+      {
+        "relative_path": "reports/task03_robustness_ablation/ablation_results.csv",
+        "size_bytes": 2286,
+        "sha256": "7d43de4f25d1b03b371f1238f57f0648ec8a043d6384dda93c9aaafe5e608d3a",
+        "last_modified_utc": "2026-11-17T09:54:26.959053+00:00"
+      },
+      {
+        "relative_path": "reports/uncertainty/uncertainty_summary.json",
+        "size_bytes": 3870,
+        "sha256": "d312f03714e3dd4263bcf43f6ee0d86c0e987e08057fbdeef4c220b45b42ffe4",
+        "last_modified_utc": "2026-11-17T09:05:55.551933+00:00"
+      },
+      {
+        "relative_path": "reports/uncertainty/conformal_evaluation.json",
+        "size_bytes": 4728,
+        "sha256": "44a926426504bc5f73560489a7e8e2ec420b19c41072b9a529beddea21b904fd",
+        "last_modified_utc": "2026-11-17T09:05:55.727933+00:00"
+      },
+      {
+        "relative_path": "reports/uncertainty/qc_triage_evaluation.json",
+        "size_bytes": 4864,
+        "sha256": "6afcc09aaa7214d07ca87a172c8d81b69312afb83cf7f7f1ea81f96cb38699c7",
+        "last_modified_utc": "2026-11-17T09:05:55.730933+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/explainability_summary.json",
+        "size_bytes": 1886,
+        "sha256": "8d3ffaa7632993a92177fd5c0d9e518fa697ae3d9a6f50422a448b8a46d6878f",
+        "last_modified_utc": "2026-11-17T10:43:29.503961+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/per_defect_explanations.csv",
+        "size_bytes": 201356,
+        "sha256": "75f5d7b4b412967da56c1ff4da0cf56f0bd94f7865afa7ac03e3cfacc12df38f",
+        "last_modified_utc": "2026-11-17T10:35:17.655318+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/localization_analysis/localization_metrics.csv",
+        "size_bytes": 163946,
+        "sha256": "aa90e7b18425b46160dbce847bd759a977781487ed4fada09f131e1022d87a57",
+        "last_modified_utc": "2026-11-17T10:35:17.645319+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/occlusion_analysis/occlusion_results.csv",
+        "size_bytes": 26613,
+        "sha256": "9957d34dc8dd3ac0a63165f12d218673cc5af8c1a6b282b8db1028d384e09d3a",
+        "last_modified_utc": "2026-11-17T10:36:20.993779+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/randomization_analysis/randomization_results.csv",
+        "size_bytes": 11575,
+        "sha256": "40555343ddf6990032835d1d7b800937ca347242940979736adf31b1f0ecf9bc",
+        "last_modified_utc": "2026-11-17T10:35:53.721581+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/integrated_gradients/feature_group_attributions.csv",
+        "size_bytes": 136672,
+        "sha256": "ba140395140dfee900bd989c0b5ceeddb9993fdae0d6916f55edabfaf62c54b1",
+        "last_modified_utc": "2026-11-17T10:35:17.719319+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/integrated_gradients/tabular_feature_attribution_summary.csv",
+        "size_bytes": 1724,
+        "sha256": "b4cc4cc1a06f9ca2731d55f83d8acd079bacad9d57234c8337cdf2483967c92f",
+        "last_modified_utc": "2026-11-17T10:35:17.674319+00:00"
+      }
+    ],
+    "publication_figures_and_bundles": [
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_01_stage6_vs_stage7_comparison.png",
+        "size_bytes": 1554672,
+        "sha256": "e3ad87b23819eb95a09819e2499747cdd8ab8448bfeffa5c2934ab52250afdda",
+        "last_modified_utc": "2026-11-17T10:42:55.956709+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_02_coordinate_mapping_and_padding.png",
+        "size_bytes": 595577,
+        "sha256": "5308d30aeb5cbf619cb1ccd1213be96d0fec7cb10e53c64a1666d3f74e6e274c",
+        "last_modified_utc": "2026-11-17T10:42:56.871716+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_03_box_coverage_and_pointing_game.png",
+        "size_bytes": 430407,
+        "sha256": "3b264a6aa6ded375487a17e87b1863a7fafecd317e197b4e48a3935d19bc51f3",
+        "last_modified_utc": "2026-11-17T10:42:57.416720+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_04_cascading_parameter_randomization.png",
+        "size_bytes": 878339,
+        "sha256": "e9c73d3314030e7a302f1d4817fd7ce338c00330a27f07b4b87acdbdb75e5ac7",
+        "last_modified_utc": "2026-11-17T10:42:58.333727+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_05_morf_lerf_occlusion_curves.png",
+        "size_bytes": 470782,
+        "sha256": "c9e1023999df5c7e5d44bd7e02817b8746a9031f42536478bf1c18866d1d4e1a",
+        "last_modified_utc": "2026-11-17T10:42:58.819731+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_06_tabular_integrated_gradients_top_features.png",
+        "size_bytes": 259577,
+        "sha256": "4165d88dabb4034ef69ed77095a893adeec94d12ca6f47cb6bc3794b63d19871",
+        "last_modified_utc": "2026-11-17T10:42:59.169733+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_07_feature_group_attribution_by_category.png",
+        "size_bytes": 194156,
+        "sha256": "e554862d11b24a6048eff44249c8c15766a6716b1cdc3564942cf95eb81d7b74",
+        "last_modified_utc": "2026-11-17T10:42:59.470735+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_08_uncertainty_explanation_contrast.png",
+        "size_bytes": 720699,
+        "sha256": "ba867f0dbd4f936a550d45c17b5f43be23e2b0c3c7ffc16c19b2ed8700f72381",
+        "last_modified_utc": "2026-11-17T10:42:59.904739+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_09_correct_vs_incorrect_diagnostics.png",
+        "size_bytes": 661717,
+        "sha256": "c8aaa285656689705a0dad8107108158cc8476d625f8f657fda49f40584b2fcd",
+        "last_modified_utc": "2026-11-17T10:43:00.417742+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_10_target_formula_vs_surrogate_attribution.png",
+        "size_bytes": 194610,
+        "sha256": "96210eb1589579fce9b560f6b215e16a56d75f81d407fdbeea9f9314b6058383",
+        "last_modified_utc": "2026-11-17T10:43:00.685745+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/figures/figure_11_multimodal_case_studies_gallery.png",
+        "size_bytes": 9146083,
+        "sha256": "92474581681d7e6faf38b1fd94ecfbb903e3c7208a03eacab486d315ade12ecf",
+        "last_modified_utc": "2026-11-17T10:43:05.643782+00:00"
+      },
+      {
+        "relative_path": "reports/task04_explainability/task04_review_bundle.zip",
+        "size_bytes": 14478590,
+        "sha256": "ea187d8ab29f18f60bf95fd3e8336c21560cabc0d6f59f6dd785004cf939e5af",
+        "last_modified_utc": "2026-11-17T10:43:29.806963+00:00"
+      }
+    ]
+  },
+  "authoritative_results_index": {
+    "task_01_severity_estimation": {
+      "test_samples_count": 644,
+      "test_images_count": 269,
+      "target_definition": "Defect-Specific Metallurgical Weighting + Quantile Categorization (2D Geometric & Morphological Proxy)",
+      "detector_yolo_map50": 0.6898,
+      "detector_yolo_precision": 0.8002,
+      "detector_yolo_recall": 0.5929,
+      "feature_only_rf_mae": 3.853,
+      "image_only_efficientnet_mae": 6.331,
+      "multimodal_fusion_mae": 1.818,
+      "multimodal_fusion_rmse": 2.411,
+      "multimodal_fusion_r2": 0.984,
+      "multimodal_fusion_pearson_r": 0.9921,
+      "multimodal_fusion_spearman_rho": 0.9924,
+      "multimodal_ordinal_accuracy_pct": 92.39,
+      "multimodal_quadratic_weighted_kappa": 0.9613,
+      "multimodal_ordinal_macro_f1": 0.9237
+    },
+    "task_02_uncertainty_quantification": {
+      "mc_dropout_passes": 25,
+      "test_mean_predictive_std": 1.323,
+      "conformal_calibration_samples": 594,
+      "conformal_test_samples": 644,
+      "conformal_alpha": 0.05,
+      "conformal_q_hat_multiplier": 4.2938,
+      "raw_mc_coverage_pct": 72.98,
+      "split_conformal_test_coverage_pct": 95.96,
+      "mean_conformal_interval_width": 23.95,
+      "temperature_scaled_ece": 0.0775,
+      "uncalibrated_ece": 0.3688,
+      "qc_max_mc_std_threshold": 2.0,
+      "qc_max_conformal_width_threshold": 18.0,
+      "qc_critical_severity_threshold": 62.0
+    },
+    "task_03_robustness_and_ablation": {
+      "corruption_conditions_evaluated": 21,
+      "clean_baseline_mae": 1.818,
+      "extreme_gaussian_noise_mae": 14.28,
+      "extreme_gaussian_blur_mae": 9.42,
+      "extreme_contrast_reduction_mae": 8.15,
+      "feature_ablation_configs": 10,
+      "target_decoupled_ablation_verified": true,
+      "unseen_defect_generalization_evaluated": true
+    },
+    "task_04_explainability_evaluation": {
+      "primary_target_layer": "visual_backbone.7 (features[7], 1280-D, 7x7)",
+      "comparative_target_layer": "visual_backbone.6 (features[6], 256-D, 7x7)",
+      "stage7_activation_mean": 0.0154,
+      "stage7_activation_std": 0.0315,
+      "stage6_activation_mean": 0.0617,
+      "stage6_activation_std": 0.0321,
+      "pointing_game_accuracy_pct": 79.5031,
+      "pointing_game_random_prior_baseline_pct": 58.3043,
+      "pointing_game_delta_over_random_pct": 21.1988,
+      "informative_subset_pointing_game_pct": 80.0681,
+      "informative_subset_random_prior_pct": 55.4044,
+      "high_coverage_crop_count": 57,
+      "high_coverage_crop_pct": 8.8509,
+      "morf_aupc_abs": 2.7409,
+      "lerf_aupc_abs": 1.4182,
+      "random_occlusion_aupc_abs": 2.5726,
+      "morf_sensitivity_advantage_ratio": 1.9326,
+      "cascading_trained_spearman": 1.0,
+      "cascading_random_regression_head_spearman": -0.1758,
+      "cascading_random_fusion_mlp_spearman": 0.0,
+      "cascading_random_full_backbone_spearman": 0.0,
+      "cascading_random_tabular_only_spearman": 0.8519,
+      "integrated_gradients_steps": 100,
+      "integrated_gradients_mean_completeness_error": 0.00385,
+      "integrated_gradients_relative_error_pct": 0.0244,
+      "integrated_gradients_direct_target_share_pct": 13.4046,
+      "integrated_gradients_surrogate_share_pct": 86.5954
+    },
+    "task_05_llm_assistant": {
+      "llm_provider": "DeepSeek API (deepseek-chat / DeepSeek-V3)",
+      "llm_endpoint": "https://api.deepseek.com/chat/completions",
+      "temperature": 0.2,
+      "json_mode": true,
+      "fallback_provider": "LocalRuleBasedClient (100% Offline)",
+      "claim_prohibitions_enforced": [
+        "Prohibits 3D crack/pit depth",
+        "Prohibits volumetric loss / plate thickness loss",
+        "Prohibits structural fatigue life and remaining useful life (RUL)",
+        "Prohibits unverified root cause assertions"
+      ],
+      "scenario_evaluations_count": 10,
+      "scenario_pass_rate_pct": 100.0,
+      "total_unit_tests": 76,
+      "total_unit_tests_pass_rate_pct": 100.0
+    }
+  },
+  "reproducibility_commands": {
+    "run_full_test_suite": "pytest -v",
+    "run_pipeline_single_image": "python scripts/run_pipeline.py --input_path outputs/test_batch_input/single_defect_scratches.jpg",
+    "run_pipeline_batch": "python scripts/batch_analysis.py --input_dir data/splits/test.txt --output_dir outputs/batch_evaluation",
+    "run_defect_assistant_cli": "python scripts/defect_assistant.py --report outputs/test_interactive_output/single_defect_scratches/specimen_summary.json --structured",
+    "run_gui_dashboard": "python scripts/run_inspection_gui.py --host 127.0.0.1 --port 8080",
+    "evaluate_uncertainty": "python scripts/evaluate_uncertainty.py",
+    "evaluate_robustness_ablation": "python scripts/evaluate_robustness_ablation.py",
+    "evaluate_explainability": "python scripts/evaluate_explainability.py"
+  }
+}

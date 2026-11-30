@@ -1,0 +1,35 @@
+{
+  "model": "models/detector_yolo_gc10.pt",
+  "init_weights": "models/detector_yolo.pt",
+  "dataset": "GC10-DET (HF mirror lzhzj/gc10-det, CC BY 4.0); test = 300 held-out images",
+  "epochs_requested": 50,
+  "imgsz": 640,
+  "mAP_0.5": 0.6471448667403098,
+  "mAP_0.5_0.95": 0.3392277950508663,
+  "precision": 0.6162353240730452,
+  "recall": 0.6307440706439864,
+  "per_class_ap50": {
+    "punching_hole": 0.9631249999999999,
+    "welding_line": 0.7757491455220079,
+    "crescent_gap": 0.9110547667342801,
+    "water_spot": 0.6527580147710532,
+    "oil_spot": 0.6799713218565372,
+    "silk_spot": 0.6988339857116276,
+    "inclusion": 0.38971750413768846,
+    "rolled_pit": 0.22138640651674468,
+    "crease": 0.327620032614749,
+    "waist_folding": 0.8512324895384105
+  },
+  "per_class_ap50_95": {
+    "punching_hole": 0.6178753039345712,
+    "welding_line": 0.3346290989554707,
+    "crescent_gap": 0.555613082103906,
+    "water_spot": 0.40027833383951583,
+    "oil_spot": 0.3559149293533063,
+    "silk_spot": 0.29327805959394176,
+    "inclusion": 0.1351552604885498,
+    "rolled_pit": 0.09662194584769343,
+    "crease": 0.13118559171979224,
+    "waist_folding": 0.4717263446719163
+  }
+}

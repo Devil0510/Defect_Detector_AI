@@ -1,0 +1,11 @@
+gc10_class,images,image_detection_rate_pct,box_recall_iou30_pct,box_recall_iou50_pct,box_precision_iou30_pct,preds_per_image,mean_severity,triage_rate_pct_of_detected
+crease,30.0,86.67,42.86,38.1,47.37,1.27,59.27,100.0
+crescent_gap,30.0,100.0,100.0,100.0,79.49,1.3,62.95,66.67
+inclusion,30.0,80.0,52.0,42.0,74.29,1.17,41.54,95.83
+oil_spot,30.0,96.67,75.0,72.06,67.11,2.53,51.43,72.41
+punching_hole,30.0,100.0,100.0,100.0,66.67,1.5,48.34,46.67
+rolled_pit,30.0,80.0,29.03,20.97,33.33,1.8,55.7,100.0
+silk_spot,30.0,90.0,77.78,66.67,84.85,1.1,56.47,59.26
+waist_folding,30.0,96.67,90.0,86.67,87.1,1.03,59.5,65.52
+water_spot,30.0,93.33,78.79,75.76,76.47,1.13,56.55,39.29
+welding_line,30.0,96.67,93.55,90.32,63.04,1.53,60.78,72.41

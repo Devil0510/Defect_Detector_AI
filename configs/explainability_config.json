@@ -1,0 +1,43 @@
+{
+    "task": "Task 04 — Explainability Evaluation",
+    "primary_target_layer": "visual_backbone.7",
+    "comparative_target_layer": "visual_backbone.6",
+    "input_image_shape": [200, 200],
+    "model_crop_shape": [224, 224],
+    "crop_padding_px": 10,
+    "high_coverage_threshold": 0.80,
+    "random_seeds": [42, 123, 456],
+    "primary_seed": 42,
+    "parameter_randomization_conditions": [
+        "trained_model",
+        "random_regression_head",
+        "random_fusion_mlp",
+        "random_visual_proj",
+        "random_backbone_stage7",
+        "random_full_backbone",
+        "random_tabular_proj_only"
+    ],
+    "occlusion_fractions": [0.10, 0.20, 0.30, 0.40, 0.50],
+    "occlusion_patch_grid": [16, 16],
+    "integrated_gradients_steps": 100,
+    "integrated_gradients_rule": "trapezoidal",
+    "feature_groups": {
+        "bbox_absolute": ["bbox_xmin", "bbox_ymin", "bbox_xmax", "bbox_ymax"],
+        "bbox_normalized": ["norm_xmin", "norm_ymin", "norm_xmax", "norm_ymax"],
+        "geometry": [
+            "defect_area_px", "bbox_area_px", "area_ratio", "bbox_fill_ratio",
+            "perimeter", "length_px", "width_px", "aspect_ratio", "circularity",
+            "compactness", "eccentricity", "orientation", "solidity", "extent",
+            "equivalent_diameter", "connected_components_count"
+        ],
+        "intensity": [
+            "mean_intensity", "std_intensity", "skewness", "kurtosis",
+            "min_intensity", "max_intensity", "intensity_range", "local_contrast"
+        ],
+        "texture": [
+            "glcm_contrast", "glcm_correlation", "glcm_energy",
+            "glcm_homogeneity", "lbp_mean", "lbp_std"
+        ]
+    },
+    "output_dir": "reports/task04_explainability"
+}

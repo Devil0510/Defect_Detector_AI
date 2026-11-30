@@ -72,3 +72,20 @@ To achieve a defensible, publication-grade undergraduate research paper/project:
 │ - Final thesis/paper with transparent limitations      │
 └────────────────────────────────────────────────────────┘
 ```
+
+---
+
+## Status Update — 2026-11-27
+
+This audit was written before Tasks 01–06 were completed. Progress against the roadmap above:
+
+| Roadmap Step | Status | Evidence |
+| :--- | :---: | :--- |
+| **Step 1 — Train & evaluate YOLO** | **Done** | `models/detector_yolo.pt` (YOLOv8n, mAP@0.5 = 0.690) and `models/detector_yolo11m.pt` (mAP@0.5 = 0.708); `reports/detection_metrics.json`, `reports/detection_yolo11m_metrics.json`. Weakest classes: crazing (AP@0.5 = 0.26) and rolled-in scale (0.52). |
+| **Step 2 — Reframe severity as EGSI, recalibrate thresholds** | **Done** | Index documented as an exploratory proxy; thresholds 25/45/62 sit at roughly the 26th/52nd/90th percentiles (Critical ≈ 10% of instances). |
+| **Step 3 — Expert metallurgical calibration** | **Not started** | No expert grades exist. This is the only remaining blocker to a GREEN classification. |
+| **Step 4 — End-to-end system evaluation** | **Done (engineering)** | `reports/stage5_end_to_end_validation_report.md`; image → YOLO → mask → features → severity → uncertainty → export runs end-to-end. |
+
+**Remaining caveat:** the multimodal fusion model (MAE 1.83, R² 0.984) is trained and evaluated against the
+EGSI formula, whose four inputs are also among its 38 tabular features, so its scores are still
+surrogate reconstruction (see Task 03 34-D ablation: MAE 2.10 → 2.38). **Classification remains YELLOW until Step 3 is completed.**

@@ -1,0 +1,58 @@
+{
+    "test_samples_count": 644,
+    "target_definition": "Defect-Specific Metallurgical Weighting + Quantile Categorization",
+    "models_evaluated": {
+        "handcrafted_features_rf": {
+            "paradigm": "Feature-Only (Random Forest, 30 Descriptors)",
+            "metrics": {
+                "continuous_mae": 3.853,
+                "continuous_rmse": 4.668,
+                "r2_score": 0.9399,
+                "pearson_r": 0.9732,
+                "spearman_rho": 0.9653,
+                "ordinal_accuracy_pct": 94.1,
+                "ordinal_macro_f1": 0.9393,
+                "quadratic_weighted_kappa": 0.9694,
+                "ordinal_grade_mae": 0.059
+            }
+        },
+        "image_only_neural": {
+            "paradigm": "Image-Only (EfficientNet-V2 Visual Backbone)",
+            "metrics": {
+                "continuous_mae": 6.331,
+                "continuous_rmse": 8.13,
+                "r2_score": 0.8176,
+                "pearson_r": 0.905,
+                "spearman_rho": 0.8873,
+                "ordinal_accuracy_pct": 71.27,
+                "ordinal_macro_f1": 0.735,
+                "quadratic_weighted_kappa": 0.833,
+                "ordinal_grade_mae": 0.2966
+            }
+        },
+        "multimodal_fusion": {
+            "paradigm": "Multimodal Fusion (EfficientNet-V2 + 38-D Features)",
+            "metrics": {
+                "continuous_mae": 1.83,
+                "continuous_rmse": 2.411,
+                "r2_score": 0.984,
+                "pearson_r": 0.9921,
+                "spearman_rho": 0.9924,
+                "ordinal_accuracy_pct": 92.39,
+                "ordinal_macro_f1": 0.9237,
+                "quadratic_weighted_kappa": 0.9613,
+                "ordinal_grade_mae": 0.0761,
+                "mean_epistemic_uncertainty_std": 1.323,
+                "raw_mc_95_ci_coverage_pct": 72.98
+            }
+        }
+    },
+    "relative_improvements": {
+        "mae_reduction_fused_vs_image": 4.501,
+        "rmse_reduction_fused_vs_image": 5.719,
+        "r2_gain_fused_vs_image": 0.1664,
+        "pearson_gain_fused_vs_image": 0.0871,
+        "accuracy_gain_fused_vs_image_pct": 21.12,
+        "kappa_gain_fused_vs_image": 0.1283
+    }
+}

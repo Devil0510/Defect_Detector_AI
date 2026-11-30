@@ -12,6 +12,8 @@ A research-grade, reproducible, modular computer-vision and machine-learning pip
 
 ---
 
+> **Just want to run it on your own images?** See [HOW_TO_USE.md](HOW_TO_USE.md): where to upload images, how to run, and where the JSON results go.
+
 ## Table of Contents
 
 1. [Project Overview](#1-project-overview)
@@ -34,7 +36,7 @@ Surface defect inspection is a vital quality assurance step in hot-rolled and co
 This project extends defect detection into **interpretable, quantitative defect severity estimation** by combining:
 1. **Autonomous Object Detection**: Fast, high-accuracy localization across 6 industrial defect classes.
 2. **Derived Weak Segmentation**: Bounding-box localized adaptive thresholding for contour extraction.
-3. **Multi-Domain Feature Engineering**: 38 geometric, intensity, and GLCM/LBP texture descriptors.
+3. **Multi-Domain Feature Engineering**: 38-D vector = 30 geometric, intensity and GLCM/LBP texture descriptors + 8 bounding-box position values.
 4. **Continuous & Ordinal Severity Scoring**: Exploratory Geometric Severity Index (EGSI) and Random Forest/XGBoost models.
 5. **Deep Representation Learning**: Pretrained EfficientNet-V2 dual-head neural network.
 6. **Epistemic Uncertainty Quantification**: Monte Carlo Dropout ($N=25$) providing 95% Credible Intervals and automated quality control triage flags.
@@ -93,10 +95,13 @@ To maintain metallurgical and scientific validity:
 - Applies Gaussian smoothing, adaptive Otsu thresholding, and morphological opening/closing to isolate defect pixel masks.
 
 ### Stage 3A: Quantitative Handcrafted Feature Extraction
-Extracts 38 mathematical descriptors per defect instance:
-- **16 Geometric Metrics**: Defect area ($\text{px}^2$), area ratio ($\%$), perimeter, bounding box dimensions, aspect ratio, circularity, solidity, eccentricity, equivalent diameter, convexity, extent, principal moments.
-- **8 Intensity Moments**: Mean, variance, standard deviation, skewness, kurtosis, local defect contrast, min/max intensity.
-- **6 Texture Descriptors**: Gray-Level Co-occurrence Matrix (GLCM) contrast, dissimilarity, homogeneity, energy, correlation, and Local Binary Pattern (LBP) histogram entropy.
+Builds a 38-dimensional feature vector per defect instance (`FEATURE_COLS_38` in `src/severity/multimodal_fusion.py`):
+- **8 Bounding-box position values**: absolute `bbox_xmin/ymin/xmax/ymax` and their image-normalised copies. These encode *where* the defect is, not what it looks like (the normalised set is a rescaled duplicate of the absolute set for 200x200 images).
+- **16 Geometric descriptors**: defect area, bbox area, area ratio, bbox fill ratio, perimeter, length, width, aspect ratio, circularity, compactness, eccentricity, orientation, solidity, extent, equivalent diameter, connected-component count.
+- **8 Intensity descriptors**: mean, std, skewness, kurtosis, min, max, range, local contrast.
+- **6 Texture descriptors**: GLCM contrast, correlation, energy, homogeneity, and LBP mean / std.
+
+`DefectFeatureExtractor` itself returns the 30 morphology/intensity/texture descriptors; the 8 position values come from the detection box.
 
 ### Stage 3B: Deep Neural Severity & Uncertainty Estimation
 - A cropped ROI tensor is passed to a dual-head **EfficientNet-V2** network.
@@ -136,10 +141,16 @@ cd Defect_Detector_AI
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Install all required packages
+# Install all required packages (torch, ultralytics, pytest, ...)
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+> [!NOTE]
+> Every command below assumes the Python that has these packages installed. If you created
+> `.venv`, activate it first; if you installed into your user/system Python instead, use plain
+> `python3` and skip `.venv` entirely. A `.venv` that exists but was never `pip install`-ed will
+> fail with `No module named 'torch'`. Check with `python3 -c "import torch, ultralytics"`.
 
 ### Step 3: Run System Check & Unit Tests
 ```bash
@@ -200,6 +211,9 @@ python3 scripts/batch_analysis.py
 | **Input Data** | `--input_path` / `-i` | Absolute or relative path to a single image or image directory | `/home/user/my_steel_images/` |
 | **Output Folder** | `--output_dir` / `-o` | Target directory where 4-panel diagnostic PNGs will be saved | `/home/user/my_inspection_results/` |
 | **Summary CSV** | `--summary_csv` | CSV file path containing per-defect quantitative metrics | `/home/user/my_inspection_results/summary.csv` |
+| **Severity Model** | `--severity_model_type` | Severity estimation architecture: `multimodal` (default), `efficientnet`, or `random_forest` | `multimodal` |
+| **Multimodal Model** | `--multimodal_weights` | Path to trained multimodal dual-branch fusion checkpoint | `models/multimodal_severity_model.pt` |
+| **Feature Scaler** | `--multimodal_scaler` | Path to zero-leakage training feature scaler | `models/multimodal_feature_scaler.json` |
 | **Recursive Scan** | `--recursive` / `-r` | Recursively scan subdirectories for `.jpg`, `.png`, `.bmp`, `.tif` | Flag (`-r`) |
 | **CLAHE** | `--use_clahe` | Apply Contrast Limited Adaptive Histogram Equalization | Flag (`--use_clahe`) |
 
@@ -208,6 +222,42 @@ python3 scripts/batch_analysis.py
    Contains per-defect metrics: `image_name`, `defect_class`, `detector_confidence`, `bbox_coordinates`, `defect_area_px`, `area_ratio_pct`, `aspect_ratio`, `circularity`, `local_contrast`, `severity_score`, `severity_grade`, `neural_severity_mean`, `neural_uncertainty_std`, `conformal_interval_width`, `qc_status`, `requires_human_triage`, and `diagnostic_report_path`.
 2. **Visual Diagnostic Reports (`*_diagnostic.png`)**:
    High-resolution 4-panel multi-modal visual explanations (Original + BBox, Weak Segmentation Overlay, Grad-CAM Thermal Heatmap, and Quantitative Quality Badge).
+3. **Specimen JSON Reports (`specimen_summary.json`)**:
+   Structured per-specimen JSON files containing complete machine-readable inspection summaries.
+
+---
+
+### 5.4. Defect Diagnostic Assistant (LLM & Q&A)
+
+A lightweight diagnostic assistant is included in [`scripts/defect_assistant.py`](scripts/defect_assistant.py) to interpret pipeline JSON reports (`specimen_summary.json`) and answer metallurgical inquiries.
+
+```bash
+# 1. Generate full diagnostic explanation from report
+python3 scripts/defect_assistant.py \
+    --report outputs/test_batch_output/single_defect_scratches/specimen_summary.json
+
+# 2. Ask specific follow-up questions
+python3 scripts/defect_assistant.py \
+    --report outputs/test_batch_output/single_defect_scratches/specimen_summary.json \
+    --ask "What are the recommended follow-up inspections?"
+
+# 3. Interactive Q&A session
+python3 scripts/defect_assistant.py \
+    --report outputs/test_batch_output/single_defect_scratches/specimen_summary.json \
+    --interactive
+
+# 4. Optional local Ollama model (auto-falls back to rule-based engine if unavailable)
+python3 scripts/defect_assistant.py \
+    --report outputs/test_batch_output/single_defect_scratches/specimen_summary.json \
+    --provider ollama --model llama3.2:1b
+```
+
+#### Core Assistant Safety Guarantees:
+- **2D Morphological Proxy Disclaimer**: Always notes that severity is an exploratory 2D pixel proxy, not a 3D physical depth or structural measurement.
+- **Fact vs Prediction Distinction**: Differentiates camera measurements from model predictions and literature hypotheses.
+- **Unsupported Root-Cause Refusal**: Refuses to claim confirmed root causes from 2D images; specifies that definitive root cause requires cross-sectional metallography.
+- **Triage Enforcement**: Never overrides pipeline triage flags or numerical outputs; strictly recommends mandatory human review whenever flagged.
+- **Graceful Offline Fallback**: Operates 100% offline with zero external API dependencies via its built-in metallurgical knowledge base.
 
 ---
 
@@ -255,7 +305,16 @@ python3 scripts/train_neural_severity.py --epochs 25 --batch_size 32
 python3 scripts/evaluate_neural_severity.py --model_path models/severity_efficientnet_v2.pt
 ```
 
-### 5. Feature Group Ablation Study
+### 5. Multimodal Severity Fusion Training & Evaluation
+```bash
+# Train dual-branch multimodal severity fusion model (EfficientNet-V2 + 38-D handcrafted features)
+python3 scripts/train_multimodal_severity.py --epochs 30 --batch_size 32
+
+# Comprehensive comparative benchmark on held-out test split (644 defects)
+python3 scripts/evaluate_multimodal_severity.py
+```
+
+### 6. Feature Group Ablation Study
 ```bash
 python3 scripts/run_ablation.py
 ```
@@ -264,17 +323,33 @@ python3 scripts/run_ablation.py
 
 ## 7. Quantitative Benchmark Results
 
+> [!IMPORTANT]
+> **How to read the severity numbers.** NEU-DET has no human severity labels. The severity
+> "ground truth" used for training and evaluation is the EGSI formula
+> (`src/severity/index_calculator.py`), a weighted sum of four handcrafted features
+> (`defect_area_px`, `length_px`, `local_contrast`, `glcm_contrast`). Those same features are
+> inputs to the Random Forest and multimodal models, so high scores below mainly show that the
+> models **reproduce the EGSI formula**, not that they predict physical or expert-judged severity.
+> Removing the four target features (34-D ablation, Task 03) only raises fused MAE from 2.10 to
+> 2.38, because the remaining geometric features are strongly correlated with them. Validating
+> EGSI against expert metallurgist grades is outstanding work
+> (see [`reports/research_audit/final_recommendation.md`](reports/research_audit/final_recommendation.md)).
+
 ### A. Object Detection Performance (Held-Out Test Set: 269 images, 643 defects)
 
-| Detection Metric | Result |
-| :--- | :---: |
-| **mAP@0.5** | **0.6898 (69.0%)** |
-| **mAP@0.5:0.95** | **0.3823 (38.2%)** |
-| **Mean Precision** | **0.8002 (80.0%)** |
-| **Mean Recall** | **0.5929 (59.3%)** |
-| **Inference Latency** | **5.65 ms / image** (>175 FPS) |
+| Detection Metric | YOLOv8n (`detector_yolo.pt`, default) | YOLO11m (`detector_yolo11m.pt`) |
+| :--- | :---: | :---: |
+| **mAP@0.5** | **0.690** | **0.708** |
+| **mAP@0.5:0.95** | **0.382** | **0.395** |
+| **Mean Precision** | **0.800** | **0.587** |
+| **Mean Recall** | **0.593** | **0.695** |
+| **Inference Latency** | **5.65 ms / image** | **42.4 ms / image** |
 
-#### Per-Class AP@0.5:
+> The `per_class_map50` field in `reports/detection_metrics.json` and
+> `reports/detection_yolo11m_metrics.json` actually contains per-class **AP@0.5:0.95** values
+> (mislabeled; fixed in `scripts/evaluate_detector.py` for future runs, frozen files left as-is).
+
+#### Per-Class AP@0.5 (YOLOv8n):
 - **Patches (`patches`)**: **0.884 (88.4%)**
 - **Scratches (`scratches`)**: **0.858 (85.8%)**
 - **Pitted Surface (`pitted_surface`)**: **0.833 (83.3%)**
@@ -286,24 +361,30 @@ python3 scripts/run_ablation.py
 
 ### B. Severity Estimation & Uncertainty Metrics (Held-Out Test Set: 644 defects)
 
-| Model / Methodology | Metric | Test Set Result |
-| :--- | :--- | :---: |
-| **Random Forest (Handcrafted 38 Descriptors)** | Accuracy / Macro F1 | **95.34% / 0.9510** |
-| | Quadratic Weighted Kappa | **0.9821** |
-| | Critical Defect Recall | **99.0% (140 / 142)** |
-| **EfficientNet-V2 Neural Model (Deep Vision)** | Continuous Score MAE (out of 100) | **3.93 points** |
-| | Pearson Correlation ($r$) | **0.9649** |
-| | Spearman Rank Correlation ($\rho$) | **0.9635** |
-| | Mean Epistemic Uncertainty ($\sigma$) | **±2.71 points** |
-| | Human Quality Triage Rate | **0.9% of samples flagged** |
+Comparative benchmark evaluated on the identical held-out test partition (`data/splits/test.txt`, 644 defect instances) under defect-specific metallurgical weighting and zero-leakage preprocessing:
+
+| Metric | Image-Only Baseline (EfficientNet-V2) | Feature-Only Baseline (Random Forest, 30-D) | Multimodal Fused Architecture (Dual-Branch 38-D) |
+| :--- | :---: | :---: | :---: |
+| **Continuous MAE** (out of 100) | 6.331 points | 3.853 points | **1.830 points** (-71.1% vs Image) |
+| **Continuous RMSE** | 8.130 points | 4.668 points | **2.411 points** (-70.3% vs Image) |
+| **Coefficient of Determination ($R^2$)** | 0.8176 | 0.9399 | **0.9840** (+0.1664 vs Image) |
+| **Pearson Correlation ($r$)** | 0.9050 | 0.9732 | **0.9921** |
+| **Spearman Rank Correlation ($\rho$)** | 0.8873 | 0.9653 | **0.9924** |
+| **Ordinal Classification Accuracy** | 71.27% | **94.10%** | **92.39%** (+21.1% vs Image) |
+| **Quadratic Weighted Kappa (QWK)** | 0.8330 | **0.9694** | **0.9613** (+0.1283 vs Image) |
+| **Ordinal Macro F1** | 0.7350 | **0.9393** | **0.9237** (+0.1887 vs Image) |
+| **Epistemic Uncertainty ($\sigma$)** | ±2.710 points | N/A (Deterministic) | **±1.323 points** |
+| **95% Conformal Prediction Width** | 23.9–65.0 points | N/A | **11.49 points** (95.96% empirical coverage) |
 
 ---
 
 ## 8. Research Audit & Methodological Integrity
 
-A comprehensive 9-report scientific audit is documented in [`reports/research_audit/`](reports/research_audit/README.md):
+A comprehensive series of scientific audits is documented in [`reports/research_audit/`](reports/research_audit/README.md):
+- **[Metric Reconciliation Report](reports/research_audit/metric_reconciliation.md)**: Full trace explaining the discrepancy between initial presentation figures (96.12% RF, 3.93 EffNet MAE) and production metrics (94.10% RF, 12.31 EffNet MAE) due to defect-specific weighting and unretrained checkpoints.
+- **[Implementation Status Audit](reports/research_audit/implementation_status_audit.md)**: Real codebase verification matrix for multimodal fusion, external datasets (GC10-DET, Severstal), robustness testing, Grad-CAM, batch reporting, and LLM assistant.
 - **Surrogate vs Ground Truth**: Handcrafted ML classifiers learn surrogate emulation of the continuous geometric severity index formula rather than independent physical truth.
-- **Quantile Recalibration**: Severity category thresholds use empirical quantile boundaries ($S < 25$ Low, $25 \le S < 45$ Moderate, $45 \le S < 62$ High, $S \ge 62$ Critical), resolving class imbalance and boosting Critical recall from 20% to 99%.
+- **Grade Thresholds**: Severity categories use fixed thresholds ($S < 25$ Low, $25 \le S < 45$ Moderate, $45 \le S < 62$ High, $S \ge 62$ Critical). On the 4,126 NEU-DET instances these fall at about the 26th, 52nd and 90th percentiles, so Critical holds ~10% of defects. Recalibrating from the earlier thresholds raised Critical recall from 20% to 90%+.
 - **2D Geometric Proxy**: The severity index is an exploratory geometric formula computed from 2D pixel measurements. It is not derived from industrial metallographic standards that require 3D depth gauges or physical instruments. All scores are documented as research proxies, not ground-truth physical severity.
 
 ---
@@ -316,12 +397,14 @@ Defect_Detector_AI/
 ├── requirements.txt             # Python package dependencies
 ├── pyproject.toml               # Project metadata & pytest configuration
 ├── .gitignore                   # Git exclusion rules
-├── configs/                     # YAML configuration files
+├── configs/                     # Dataset, QC triage, explainability, robustness & manifest configs
 │   ├── dataset.yaml
-│   ├── detection.yaml
-│   ├── segmentation.yaml
-│   ├── severity.yaml
-│   └── yolo_dataset.yaml
+│   ├── yolo_dataset.yaml
+│   ├── qc_triage_config.json
+│   ├── explainability_config.json
+│   ├── robustness_ablation_config.json
+│   ├── deepseek_config.example.json
+│   └── final_manifest.json      # SHA-256 freeze manifest (52 assets)
 ├── data/
 │   ├── raw/NEU-DET/             # Original 1,770 images & XML annotations
 │   ├── interim/labels/          # Converted YOLO text annotations
@@ -335,6 +418,9 @@ Defect_Detector_AI/
 │   ├── features/                # 38 geometric, intensity, and texture extractors
 │   ├── severity/                # Severity index, ML models, EfficientNet-V2, MC Dropout
 │   ├── evaluation/              # Ordinal classification and regression metrics
+│   ├── pipeline/                # Integrated inference + JSON/PDF export engine
+│   ├── assistant/               # Report interpreter / LLM assistant (rule-based, Ollama, DeepSeek)
+│   ├── utils/                   # Logger and config helpers
 │   └── visualization/          # Multi-panel explainer and Grad-CAM heatmap engine
 ├── scripts/
 │   ├── system_check.py          # Environment diagnostics
@@ -349,6 +435,14 @@ Defect_Detector_AI/
 │   ├── train_neural_severity.py # EfficientNet-V2 deep severity trainer
 │   ├── evaluate_neural_severity.py # Neural severity & uncertainty evaluator
 │   ├── run_ablation.py          # Feature group ablation study
+│   ├── train_multimodal_severity.py / evaluate_multimodal_severity.py
+│   ├── evaluate_uncertainty.py  # Task 02: MC Dropout, conformal, QC triage
+│   ├── evaluate_robustness_ablation.py  # Task 03
+│   ├── evaluate_explainability.py       # Task 04: Grad-CAM pointing game, occlusion, IG
+│   ├── batch_analysis.py        # Batch folder inference with specimen JSON reports
+│   ├── run_inspection_gui.py    # Local web GUI (http://127.0.0.1:8080)
+│   ├── defect_assistant.py      # Q&A over specimen_summary.json
+│   ├── generate_final_manifest.py / verify_manifest_integrity.py
 │   └── run_pipeline.py          # Unified autonomous end-to-end inference CLI
 ├── models/                      # Trained model checkpoints (.pt, .pkl)
 ├── reports/                     # Quantitative JSON benchmark reports & figures

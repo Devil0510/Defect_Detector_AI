@@ -1,0 +1,91 @@
+{
+    "task_name": "Task 03: Robustness Testing & Ablation Study",
+    "version": "1.0.0",
+    "random_seeds": [42, 123, 456],
+    "dataset_splits": {
+        "train_images": 1237,
+        "train_defects": 2888,
+        "val_images": 264,
+        "val_defects": 594,
+        "test_images": 269,
+        "test_defects": 644
+    },
+    "conformal_calibration": {
+        "calibrator_source": "models/multimodal_conformal_calibrator.json",
+        "q_hat": 4.2938,
+        "alpha": 0.05,
+        "recalibration_allowed": false,
+        "theoretical_notice": "Conformal exchangeability guarantees hold under the clean validation reference distribution; empirical test coverage under corruption measures robustness to distribution shifts."
+    },
+    "robustness_experiment": {
+        "total_conditions": 21,
+        "baseline": {
+            "name": "clean_baseline",
+            "type": "none",
+            "param": 0
+        },
+        "corruptions": [
+            {"family": "gaussian_noise", "name": "gauss_noise_05", "param": 5},
+            {"family": "gaussian_noise", "name": "gauss_noise_10", "param": 10},
+            {"family": "gaussian_noise", "name": "gauss_noise_15", "param": 15},
+            {"family": "gaussian_noise", "name": "gauss_noise_25", "param": 25},
+            {"family": "gaussian_blur", "name": "gauss_blur_0.5", "param": 0.5},
+            {"family": "gaussian_blur", "name": "gauss_blur_1.0", "param": 1.0},
+            {"family": "gaussian_blur", "name": "gauss_blur_1.5", "param": 1.5},
+            {"family": "gaussian_blur", "name": "gauss_blur_2.5", "param": 2.5},
+            {"family": "multiplicative_brightness", "name": "mult_brightness_0.8", "param": 0.8},
+            {"family": "multiplicative_brightness", "name": "mult_brightness_0.9", "param": 0.9},
+            {"family": "multiplicative_brightness", "name": "mult_brightness_1.1", "param": 1.1},
+            {"family": "multiplicative_brightness", "name": "mult_brightness_1.2", "param": 1.2},
+            {"family": "additive_brightness", "name": "add_brightness_-40", "param": -40},
+            {"family": "additive_brightness", "name": "add_brightness_-20", "param": -20},
+            {"family": "additive_brightness", "name": "add_brightness_+20", "param": 20},
+            {"family": "additive_brightness", "name": "add_brightness_+40", "param": 40},
+            {"family": "contrast_variation", "name": "contrast_0.70", "param": 0.70},
+            {"family": "contrast_variation", "name": "contrast_0.85", "param": 0.85},
+            {"family": "contrast_variation", "name": "contrast_1.15", "param": 1.15},
+            {"family": "contrast_variation", "name": "contrast_1.30", "param": 1.30}
+        ],
+        "models_evaluated": [
+            "multimodal_recomputed",
+            "image_only_efficientnet",
+            "feature_only_rf",
+            "multimodal_fixed_features_diagnostic"
+        ]
+    },
+    "feature_groups": {
+        "bounding_box": [
+            "bbox_xmin", "bbox_ymin", "bbox_xmax", "bbox_ymax",
+            "norm_xmin", "norm_ymin", "norm_xmax", "norm_ymax"
+        ],
+        "geometry": [
+            "defect_area_px", "bbox_area_px", "area_ratio", "bbox_fill_ratio",
+            "perimeter", "length_px", "width_px", "aspect_ratio",
+            "circularity", "compactness", "eccentricity", "orientation",
+            "solidity", "extent", "equivalent_diameter", "connected_components_count"
+        ],
+        "intensity": [
+            "mean_intensity", "std_intensity", "skewness", "kurtosis",
+            "min_intensity", "max_intensity", "intensity_range", "local_contrast"
+        ],
+        "texture": [
+            "glcm_contrast", "glcm_correlation", "glcm_energy",
+            "glcm_homogeneity", "lbp_mean", "lbp_std"
+        ]
+    },
+    "target_constituent_features": [
+        "defect_area_px", "length_px", "local_contrast", "glcm_contrast"
+    ],
+    "ablation_configurations": [
+        {"id": "Abl-01", "name": "Full_38D_Baseline", "feature_count": 38, "description": "All 38 multimodal descriptors"},
+        {"id": "Abl-02", "name": "No_BoundingBox", "feature_count": 30, "description": "Geometry + Intensity + Texture (Drops spatial coordinates)"},
+        {"id": "Abl-03", "name": "No_Geometry", "feature_count": 22, "description": "BBox + Intensity + Texture (Drops 16 morphological features)"},
+        {"id": "Abl-04", "name": "No_Intensity", "feature_count": 30, "description": "BBox + Geometry + Texture (Drops 8 radiometric features)"},
+        {"id": "Abl-05", "name": "No_Texture", "feature_count": 32, "description": "BBox + Geometry + Intensity (Drops 6 GLCM/LBP features)"},
+        {"id": "Abl-06", "name": "Geometry_Only", "feature_count": 16, "description": "Only 16 morphological features"},
+        {"id": "Abl-07", "name": "Intensity_Only", "feature_count": 8, "description": "Only 8 intensity features"},
+        {"id": "Abl-08", "name": "Texture_Only", "feature_count": 6, "description": "Only 6 texture features"},
+        {"id": "Abl-09", "name": "BoundingBox_Only", "feature_count": 8, "description": "Only 8 spatial coordinate features"},
+        {"id": "Abl-10", "name": "Target_Decoupled_34D", "feature_count": 34, "description": "All 34 features excluding the 4 target formula constituents"}
+    ]
+}

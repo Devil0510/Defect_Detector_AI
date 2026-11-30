@@ -13,8 +13,15 @@ class SeverityGradCAM:
     def __init__(self, model: torch.nn.Module, target_layer: torch.nn.Module = None):
         self.model = model
         self.model.eval()
-        # Default to the final convolutional block of features in EfficientNet-V2
-        self.target_layer = target_layer if target_layer is not None else self.model.features[-1]
+        # Default to final convolutional block of visual backbone (supports both EfficientNet-V2 and Multimodal)
+        if target_layer is not None:
+            self.target_layer = target_layer
+        elif hasattr(self.model, "visual_backbone"):
+            self.target_layer = self.model.visual_backbone[-1]
+        elif hasattr(self.model, "features"):
+            self.target_layer = self.model.features[-1]
+        else:
+            raise AttributeError("Model must have either 'visual_backbone' or 'features' convolutional block.")
         
         self.gradients = None
         self.activations = None
@@ -31,14 +38,23 @@ class SeverityGradCAM:
         self.target_layer.register_forward_hook(forward_hook)
         self.target_layer.register_full_backward_hook(backward_hook)
 
-    def generate_heatmap(self, input_tensor: torch.Tensor, original_image_shape: Tuple[int, int] = (200, 200)) -> np.ndarray:
+    def generate_heatmap(
+        self,
+        input_tensor: torch.Tensor,
+        original_image_shape: Tuple[int, int] = (200, 200),
+        tabular_features: torch.Tensor = None
+    ) -> np.ndarray:
         """
         Generates a normalized [0, 1] 2D Grad-CAM heatmap for the input tensor.
+        Supports optional tabular_features for multimodal fusion models.
         """
         self.model.zero_grad()
         
         # Forward pass (without MC dropout for deterministic gradients)
-        score, _ = self.model(input_tensor, enable_mc_dropout=False)
+        if tabular_features is not None:
+            score, _ = self.model(input_tensor, tabular_features, mode="fused", enable_mc_dropout=False)
+        else:
+            score, _ = self.model(input_tensor, enable_mc_dropout=False)
         
         # Backward pass on the continuous severity score
         score.backward(torch.ones_like(score), retain_graph=True)

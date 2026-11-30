@@ -1,0 +1,145 @@
+{
+  "report_type": "Steel Surface Defect Inspection Report",
+  "manifest_version": "1.0.0-final",
+  "generated_timestamp_utc": "2026-11-17T13:57:10.808554+00:00",
+  "specimen_overview": {
+    "specimen_id": "single_defect_scratches",
+    "source_image": "outputs/test_batch_input/single_defect_scratches.jpg",
+    "image_shape": [
+      200,
+      200,
+      3
+    ],
+    "processing_status": "SUCCESS",
+    "total_defects_detected": 1,
+    "defect_class_distribution": {
+      "scratches": 1
+    },
+    "overall_qc_status": "HIGH_CONFIDENCE",
+    "requires_human_inspection": false,
+    "error_message": null
+  },
+  "defects": [
+    {
+      "defect_id": "single_defect_scratches_defect_001",
+      "defect_index": 1,
+      "predicted_class": "scratches",
+      "detector_confidence": 0.9,
+      "bounding_box": [
+        14.6,
+        1.0,
+        51.7,
+        195.8
+      ],
+      "morphological_features": {
+        "defect_area_px": 2702.0,
+        "defect_area_percentage": 6.75,
+        "aspect_ratio": 5.25,
+        "circularity": 0.238,
+        "local_contrast": 0.253,
+        "glcm_contrast": 0.67
+      },
+      "severity_assessment": {
+        "geometric_proxy_score": 62.6,
+        "geometric_grade": "Critical",
+        "multimodal_severity_score": 58.1,
+        "ordinal_severity_grade": "High",
+        "model_architecture": "Multimodal Fusion (EfficientNetV2-S + 38-D Tabular)"
+      },
+      "uncertainty_quantification": {
+        "mc_dropout_passes": 25,
+        "epistemic_standard_deviation": 0.99,
+        "conformal_prediction_interval_95pct": [
+          53.8,
+          62.3
+        ],
+        "conformal_interval_width": 8.5,
+        "marginal_coverage_nominal": 0.95
+      },
+      "quality_control_triage": {
+        "qc_status": "HIGH_CONFIDENCE",
+        "requires_human_triage": false
+      },
+      "explainability": {
+        "gradcam_target_layer": "visual_backbone.7 (1280-D, 7x7)",
+        "diagnostic_report_available": false,
+        "diagnostic_report_path": "N/A"
+      },
+      "llm_inspection_assistant": {
+        "inspection_summary": "Specimen inspection single_defect_scratches_defect_001 detected a Scratches / Mechanical Gouges anomaly with high confidence (90.0%). The continuous severity score is 58.1 (NOMINAL grade) with low uncertainty. Automated inspection passed QC criteria without triage flags.",
+        "defect_interpretation": "Detected defect is classified as Scratches / Mechanical Gouges (detection confidence: 90.0%). Typical morphology: Linear, furrow-like surface depressions or score marks, predominantly aligned with the strip rolling or transfer direction.. Potential manufacturing hypotheses: Abrasive contact with worn mill entry/exit guide tables or apron plates., Foreign metallic particulate trapped in pinch rolls or bridle rolls.. Definitive root cause cannot be established from 2D optical images alone and requires metallographic verification.",
+        "severity_interpretation": "The multimodal severity model predicted a continuous severity index of 58.1 on a 0\u2013100 scale, corresponding to an ordinal grade of 'NOMINAL'. This score represents a 2D morphological proxy based on defect area ratio (6.75%), aspect ratio, and local contrast, rather than volumetric steel loss.",
+        "uncertainty_interpretation": "Epistemic uncertainty quantified via Monte Carlo Dropout indicates a predictive standard deviation of \u03c3 = 0.99. The split-conformal 95% prediction interval is [53.8, 62.3] (width: 8.5 points). The interval width reflects high model confidence.",
+        "explainability_interpretation": "Grad-CAM visual attribution on features[7] shows focus concentrated on the defect core inside the bounding box. Tabular feature attributions indicate primary contributions from defect_area_percentage, local_contrast, glcm_contrast, aspect_ratio. These attributions represent model decision saliency and do not denote physical failure mechanisms.",
+        "qc_recommendation": "STATUS: AUTOMATED INSPECTION CLEARED (HIGH_CONFIDENCE). Defect severity (58.1) and uncertainty (\u03c3 = 0.99) meet nominal automated release criteria. Maintain routine coil tracking per EN 10163-2 (Surface Finish of Hot-Rolled Plates - Scratches and Grooves).",
+        "limitations": [
+          "Continuous severity score (0\u2013100) is a 2D optical surface proxy and does not measure 3D crack depth, pit depth, or thickness loss.",
+          "Reported manufacturing causes are exploratory hypotheses based on literature and cannot confirm root cause without metallographic sectioning.",
+          "Model attributions (Grad-CAM and Integrated Gradients) reflect internal network activation saliency, not physical failure causality.",
+          "Structural load capacity, fatigue life, and remaining useful service life cannot be inferred from optical surface inspection."
+        ],
+        "requires_human_review": false,
+        "original_input": {
+          "inspection_id": "single_defect_scratches_defect_001",
+          "defect": {
+            "class_name": "scratches",
+            "detection_confidence": 0.9,
+            "bounding_box": [
+              14.6,
+              1.0,
+              51.7,
+              195.8
+            ],
+            "defect_area_px": 2702.0,
+            "defect_area_percentage": 6.75,
+            "aspect_ratio": 5.25,
+            "circularity": 0.238
+          },
+          "severity": {
+            "score": 58.1,
+            "grade": "NOMINAL",
+            "geometric_score": 62.6,
+            "geometric_grade": "Critical"
+          },
+          "uncertainty": {
+            "mc_dropout_std": 0.99,
+            "conformal_interval": [
+              53.8,
+              62.3
+            ],
+            "conformal_interval_width": 8.5,
+            "coverage_nominal": 0.95
+          },
+          "quality_control": {
+            "qc_status": "HIGH_CONFIDENCE",
+            "requires_human_review": false,
+            "trigger_reasons": []
+          },
+          "explainability": {
+            "gradcam_available": true,
+            "gradcam_target_layer": "features[7]",
+            "gradcam_focus_description": "Grad-CAM Stage 7 high activation localized inside bounding box for scratches",
+            "top_tabular_features": [
+              "defect_area_percentage",
+              "local_contrast",
+              "glcm_contrast",
+              "aspect_ratio"
+            ]
+          },
+          "metadata": {
+            "source_report": "N/A"
+          }
+        },
+        "provider": "rule_based_fallback",
+        "is_fallback": true
+      }
+    }
+  ],
+  "scientific_disclaimers_and_limitations": [
+    "2D Morphological Severity Proxy: Continuous severity (0\u2013100) is an exploratory proxy derived from planar pixel statistics (area ratio, aspect, contrast) and does NOT measure 3D physical crack depth, pit depth, or plate thickness loss.",
+    "Epistemic Uncertainty: Monte Carlo Dropout predictive standard deviation (\u03c3, N=25) quantifies model parameter uncertainty and does NOT denote direct physical structural failure probability.",
+    "Split-Conformal Prediction: Conformal intervals guarantee 95% marginal coverage under exchangeability with clean calibration data; coverage guarantees do not automatically hold under uncalibrated out-of-distribution shifts.",
+    "Explainability vs Causality: Grad-CAM saliency heatmaps indicate internal neural network activation attributions conditional on tabular features; they do NOT denote physical defect segmentation masks or metallurgical damage mechanisms.",
+    "Metallurgical Root Cause: Potential manufacturing causes are literature hypotheses (EN 10163 / ASTM E45); confirmed root cause requires destructive cross-sectional metallographic examination by certified plant personnel."
+  ]
+}

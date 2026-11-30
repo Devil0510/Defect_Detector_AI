@@ -168,9 +168,15 @@ def process_batch(
     input_dir: Path,
     output_dir: Path,
     detector_weights: Optional[Path] = None,
+    severity_model_type: str = "multimodal",
+    multimodal_weights: Optional[Path] = None,
+    multimodal_scaler_path: Optional[Path] = None,
+    multimodal_conformal_path: Optional[Path] = None,
+    multimodal_temperature_path: Optional[Path] = None,
     neural_severity_weights: Optional[Path] = None,
     conformal_calibrator_path: Optional[Path] = None,
     temperature_scaler_path: Optional[Path] = None,
+    rf_model_path: Optional[Path] = None,
     use_clahe: bool = False,
     device_name: Optional[str] = None,
     conf_threshold: float = 0.20,
@@ -205,6 +211,18 @@ def process_batch(
         else:
             detector_weights = PROJECT_ROOT / "models/detector_yolo.pt"
 
+    if multimodal_weights is None:
+        multimodal_weights = PROJECT_ROOT / "models/multimodal_severity_model.pt"
+
+    if multimodal_scaler_path is None:
+        multimodal_scaler_path = PROJECT_ROOT / "models/multimodal_feature_scaler.json"
+
+    if multimodal_conformal_path is None:
+        multimodal_conformal_path = PROJECT_ROOT / "models/multimodal_conformal_calibrator.json"
+
+    if multimodal_temperature_path is None:
+        multimodal_temperature_path = PROJECT_ROOT / "models/multimodal_temperature_scaler.json"
+
     if neural_severity_weights is None:
         neural_severity_weights = PROJECT_ROOT / "models/severity_efficientnet_v2.pt"
 
@@ -214,15 +232,24 @@ def process_batch(
     if temperature_scaler_path is None:
         temperature_scaler_path = PROJECT_ROOT / "models/temperature_scaler.json"
 
+    if rf_model_path is None:
+        rf_model_path = PROJECT_ROOT / "models/severity_rf.pkl"
+
     # 3. Load Models ONCE
     print("\n" + "=" * 60)
     print("INITIALIZING INFERENCE PIPELINE MODELS...")
     print("=" * 60)
     models = load_pipeline_models(
         detector_weights=detector_weights,
+        severity_model_type=severity_model_type,
+        multimodal_weights=multimodal_weights,
+        multimodal_scaler_path=multimodal_scaler_path,
+        multimodal_conformal_path=multimodal_conformal_path,
+        multimodal_temperature_path=multimodal_temperature_path,
         neural_severity_weights=neural_severity_weights,
         conformal_calibrator_path=conformal_calibrator_path,
         temperature_scaler_path=temperature_scaler_path,
+        rf_model_path=rf_model_path,
         use_clahe=use_clahe,
         device_name=device_name,
         conf_threshold=conf_threshold
@@ -287,7 +314,9 @@ def process_batch(
                         "glcm_contrast": d["glcm_contrast"],
                         "geometric_severity": d["severity_score"],
                         "geometric_severity_grade": d["severity_grade"],
+                        "severity_model_type": d.get("severity_model_type", models.get("severity_model_type", "multimodal")),
                         "neural_severity_mean": d["neural_severity_mean"],
+                        "neural_severity_grade": d.get("neural_severity_grade", d["severity_grade"]),
                         "neural_severity_std": d["neural_uncertainty_std"],
                         "conformal_interval_lower": d["ci_95_lower"],
                         "conformal_interval_upper": d["ci_95_upper"],
@@ -457,7 +486,10 @@ def process_batch(
         "total_defects_detected": total_defects_count,
         "specimens_requiring_triage": human_triage_specimens_count,
         "device_used": str(models["device"]),
+        "severity_model_type": str(models.get("severity_model_type", severity_model_type)),
         "detector_weights": str(detector_weights) if detector_weights else "N/A",
+        "multimodal_severity_model": str(multimodal_weights) if multimodal_weights else "N/A",
+        "multimodal_feature_scaler": str(multimodal_scaler_path) if multimodal_scaler_path else "N/A",
         "neural_severity_model": str(neural_severity_weights) if neural_severity_weights else "N/A",
         "conformal_calibrator": str(conformal_calibrator_path) if conformal_calibrator_path else "N/A",
         "temperature_scaler": str(temperature_scaler_path) if temperature_scaler_path else "N/A",
@@ -499,7 +531,13 @@ def main():
     parser.add_argument("-i", "--input_dir", type=str, default=None, help="Path to input directory containing defect images")
     parser.add_argument("-o", "--output_dir", type=str, default=None, help="Path to directory where batch results will be saved")
     parser.add_argument("--detector_weights", type=str, default=None, help="Path to trained YOLO detector weights (.pt)")
+    parser.add_argument("--severity_model_type", type=str, default="multimodal", choices=["multimodal", "efficientnet", "random_forest"], help="Type of severity model to use")
+    parser.add_argument("--multimodal_weights", type=str, default=None, help="Path to trained multimodal severity weights (.pt)")
+    parser.add_argument("--multimodal_scaler", type=str, default=None, help="Path to multimodal feature scaler JSON")
+    parser.add_argument("--multimodal_conformal", type=str, default=None, help="Path to multimodal conformal calibrator JSON")
+    parser.add_argument("--multimodal_temperature", type=str, default=None, help="Path to multimodal temperature scaler JSON")
     parser.add_argument("--neural_severity", type=str, default=None, help="Path to trained EfficientNet-V2 severity weights (.pt)")
+    parser.add_argument("--rf_model", type=str, default=None, help="Path to Random Forest severity model (.pkl)")
     parser.add_argument("--conformal_calibrator", type=str, default=None, help="Path to conformal calibration JSON")
     parser.add_argument("--temperature_scaler", type=str, default=None, help="Path to temperature scaler JSON")
     parser.add_argument("--use_clahe", action="store_true", help="Apply CLAHE contrast amplification")
@@ -507,8 +545,11 @@ def main():
     parser.add_argument("--conf_threshold", type=float, default=0.20, help="YOLO detection confidence threshold")
     parser.add_argument("-r", "--recursive", action="store_true", help="Recursively search subdirectories for images")
     parser.add_argument("-y", "--yes", action="store_true", help="Skip confirmation prompt in CLI mode")
+    parser.add_argument("--no_plots", action="store_true", help="Skip per-defect diagnostic PNGs (saves disk; numeric outputs unchanged)")
 
     args = parser.parse_args()
+    if args.no_plots:
+        os.environ["SKIP_DIAGNOSTIC_PLOTS"] = "1"
 
     # Determine execution mode
     if args.input_dir is None or args.output_dir is None:
@@ -545,9 +586,15 @@ def main():
         input_dir=in_path,
         output_dir=out_path,
         detector_weights=Path(args.detector_weights) if args.detector_weights else None,
+        severity_model_type=args.severity_model_type,
+        multimodal_weights=Path(args.multimodal_weights) if args.multimodal_weights else None,
+        multimodal_scaler_path=Path(args.multimodal_scaler) if args.multimodal_scaler else None,
+        multimodal_conformal_path=Path(args.multimodal_conformal) if args.multimodal_conformal else None,
+        multimodal_temperature_path=Path(args.multimodal_temperature) if args.multimodal_temperature else None,
         neural_severity_weights=Path(args.neural_severity) if args.neural_severity else None,
         conformal_calibrator_path=Path(args.conformal_calibrator) if args.conformal_calibrator else None,
         temperature_scaler_path=Path(args.temperature_scaler) if args.temperature_scaler else None,
+        rf_model_path=Path(args.rf_model) if args.rf_model else None,
         use_clahe=args.use_clahe,
         device_name=args.device,
         conf_threshold=args.conf_threshold,
