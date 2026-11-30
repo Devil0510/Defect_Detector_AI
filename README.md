@@ -12,6 +12,8 @@ A research-grade, reproducible, modular computer-vision and machine-learning pip
 
 ---
 
+> **Just want to run it on your own images?** See [HOW_TO_USE.md](HOW_TO_USE.md): where to upload images, how to run, and where the JSON results go.
+
 ## Table of Contents
 
 1. [Project Overview](#1-project-overview)
